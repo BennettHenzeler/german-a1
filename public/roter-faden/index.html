@@ -1,0 +1,950 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#CF1430"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Deutsch A1"></head><body>
+<title>Der rote Faden A1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one long route. A literal red thread runs down the left edge and every grammar "station" hangs off it, in learning order. Golden rules sit above as the one-screen summary. */
+:root{
+  --paper:#F2F4F7; --card:#FFFFFF; --ink:#16202B; --muted:#586374; --line:#D8DDE5;
+  --thread:#C8102E; --thread-soft:#C8102E1A;
+  --der:#1F5FB8; --die:#B8124F; --das:#17804A;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E1319; --card:#161D26; --ink:#E6EBF1; --muted:#9AA5B4; --line:#283242;
+    --thread:#FF4A5C; --thread-soft:#FF4A5C22;
+    --der:#72A9FF; --die:#F2679A; --das:#4CC383;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0E1319; --card:#161D26; --ink:#E6EBF1; --muted:#9AA5B4; --line:#283242;
+  --thread:#FF4A5C; --thread-soft:#FF4A5C22;
+  --der:#72A9FF; --die:#F2679A; --das:#4CC383;
+}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 80px}
+.wrap{max-width:920px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.7rem;font-weight:800}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:68ch}
+a{color:var(--thread)}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.m{color:var(--der);font-weight:700}.f{color:var(--die);font-weight:700}.n{color:var(--das);font-weight:700}
+.hl{color:var(--thread);font-weight:700}
+
+header{padding-block:56px 28px;display:grid;gap:18px}
+header h1 span{color:var(--thread)}
+.lede{font-size:1.15rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-mono);font-size:.85rem}
+.legend b{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* golden rules */
+.gold{display:grid;gap:14px;padding-block:28px;border-top:1px solid var(--line)}
+.gold ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px;counter-reset:g}
+.gold li{counter-increment:g;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);max-width:none}
+.gold li::before{content:counter(g);font-family:var(--f-mono);font-weight:600;color:var(--thread);font-size:.85rem}
+.gold li a{font-family:var(--f-mono);font-size:.75rem;text-decoration:none;white-space:nowrap}
+
+/* route map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px;padding-block:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map .part{grid-column:1/-1;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.map a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:2px 0}
+.map a:hover .t{color:var(--thread)}
+.map .no{font-family:var(--f-mono);font-size:.8rem;color:var(--thread);min-width:1.8em}
+.map a.done .t{text-decoration:line-through;text-decoration-color:var(--thread)}
+
+/* the thread */
+.route{position:relative;margin-top:40px;padding-left:48px;display:grid;gap:56px}
+.route::before{content:"";position:absolute;left:15px;top:6px;bottom:0;width:3px;background:var(--thread);border-radius:2px}
+.partlabel{position:relative;font-family:var(--f-display);font-weight:800;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--thread);margin-bottom:-28px}
+.station{position:relative;display:grid;gap:16px;scroll-margin-top:20px}
+.knot{position:absolute;left:-48px;top:0;width:33px;height:33px;border-radius:50%;background:var(--paper);border:3px solid var(--thread);
+  display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.8rem;color:var(--thread)}
+.station.done .knot{background:var(--thread);color:var(--paper)}
+.st-head{display:grid;gap:4px}
+.st-head .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;padding:2px 7px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.why{color:var(--muted)}
+
+.rule{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.esel{border-left:3px solid var(--thread);background:var(--thread-soft);padding:12px 16px;border-radius:0 6px 6px 0;display:grid;gap:4px}
+.esel .eyebrow{color:var(--thread)}
+ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+li{max-width:68ch}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:.95rem;min-width:100%}
+th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.x{font-family:var(--f-mono);font-size:.9rem;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ex{font-family:var(--f-mono);font-size:.9rem}
+.bracket{overflow-x:auto}
+.bracket table{font-family:var(--f-mono);font-size:.9rem}
+.bracket td{border-bottom:1px dashed var(--line);white-space:nowrap}
+.bracket .v{color:var(--thread);font-weight:600}
+.note{font-size:.92rem;color:var(--muted)}
+
+.got{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);cursor:pointer;width:max-content}
+.got input{accent-color:var(--thread);width:18px;height:18px}
+:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+
+.appendix{margin-top:72px;display:grid;gap:56px}
+.appendix section{display:grid;gap:16px}
+@media (max-width:520px){
+  body{font-size:16px}
+  .route{padding-left:38px}
+  .route::before{left:11px}
+  .knot{left:-38px;width:27px;height:27px;font-size:.7rem;border-width:2px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Deutsch · Niveau A1.1 → A1.2</div>
+  <h1>Der <span>rote</span> Faden</h1>
+  <p class="lede">All the rules of A1 German in the order they build. Start with the 25 golden rules, then follow the red thread through 23 stations. If class gets confusing, find the station your teacher is on and read the one before it.</p>
+  <div class="legend" aria-label="Colour code for noun genders">
+    <span><b style="background:var(--der)"></b><span class="m">der</span> masculine</span>
+    <span><b style="background:var(--die)"></b><span class="f">die</span> feminine</span>
+    <span><b style="background:var(--das)"></b><span class="n">das</span> neuter</span>
+  </div>
+</header>
+
+<section class="gold" id="gold">
+  <div class="eyebrow">Cheat sheet</div>
+  <h2>The 25 golden rules</h2>
+  <ol>
+    <li><span>The conjugated verb is always in <b>position 2</b>.</span><a href="#s4">→ 4</a></li>
+    <li><span>Yes/no questions start with the <b>verb</b>.</span><a href="#s4">→ 4</a></li>
+    <li><span>Say <b>doch</b> to answer "yes" to a negative question.</span><a href="#s4">→ 4</a></li>
+    <li><span>A second verb part goes to the <b>end</b> of the sentence.</span><a href="#s11">→ 11</a></li>
+    <li><span>Capitalise <b>every noun</b> and polite <b>Sie</b>.</span><a href="#s1">→ 1</a></li>
+    <li><span>Verb endings: <b>e · st · t · en · t · en</b>.</span><a href="#s3">→ 3</a></li>
+    <li><span>Vowel changes happen only with <b>du</b> and <b>er/sie/es</b>.</span><a href="#s9">→ 9</a></li>
+    <li><span>Learn every noun as <b>article + noun + plural</b>.</span><a href="#s6">→ 6</a></li>
+    <li><span>Every plural takes <b>die</b>.</span><a href="#s6">→ 6</a></li>
+    <li><span>Compound nouns take the gender of the <b>last</b> word.</span><a href="#s6">→ 6</a></li>
+    <li><span>-ung, -heit, -keit, -schaft, -ion → <span class="f">die</span>. -chen, -lein → <span class="n">das</span>.</span><a href="#s6">→ 6</a></li>
+    <li><span><b>kein</b> negates nouns that have ein or no article. <b>nicht</b> negates everything else.</span><a href="#s7">→ 7</a></li>
+    <li><span>Wer? → Nominativ. Wen/Was? → Akkusativ. Wem? → Dativ.</span><a href="#s8">→ 8</a></li>
+    <li><span>In the Akkusativ <b>only masculine</b> changes: der → den.</span><a href="#s8">→ 8</a></li>
+    <li><span>Dativ endings are <b>m · r · m · n</b>. Plural nouns add <b>-n</b>.</span><a href="#s16">→ 16</a></li>
+    <li><span><b>man</b> and <b>es gibt</b> take the er-form. es gibt + Akkusativ.</span><a href="#s8">→ 8</a></li>
+    <li><span>Modal verbs: <b>ich = er</b>, no ending, infinitive at the end.</span><a href="#s12">→ 12</a></li>
+    <li><span>Perfekt uses <b>sein</b> for movement or change. Everything else uses <b>haben</b>.</span><a href="#s14">→ 14</a></li>
+    <li><span>In the past, say <b>war, hatte, konnte</b>. Don't use Perfekt for these.</span><a href="#s15">→ 15</a></li>
+    <li><span><b>und, aber, oder, denn, sondern</b> don't change word order.</span><a href="#s13">→ 13</a></li>
+    <li><span>Middle of the sentence: <b>Te-Ka-Mo-Lo</b> (when, why, how, where).</span><a href="#s13">→ 13</a></li>
+    <li><span><b>Wo?</b> → Dativ. <b>Wohin?</b> → Akkusativ.</span><a href="#s18">→ 18</a></li>
+    <li><span><b>seit</b> takes the <b>present</b> tense: Ich wohne seit 2 Jahren hier.</span><a href="#s18">→ 18</a></li>
+    <li><span>Use <b>nach</b> for cities and countries, <b>zu</b> for people and shops, <b>in</b> for buildings.</span><a href="#s19">→ 19</a></li>
+    <li><span>Numbers are read backwards (21 = ein-und-zwanzig). <b>halb drei</b> = 2:30.</span><a href="#s5">→ 5</a></li>
+  </ol>
+</section>
+
+<nav class="map" id="map" aria-label="Stations"></nav>
+
+<div class="esel" style="margin-top:28px">
+  <div class="eyebrow">The idea behind everything</div>
+  <p>German grammar is mostly about <b>two questions</b>. <b>Where does the verb go?</b> That's stations 4, 11, 12, 13, 14 and 23. <b>Which article does the noun get?</b> That's stations 6, 7, 8, 16, 17, 18 and 19. Every rule belongs to one of these two threads. Each station also has an <em>Eselsbrücke</em> ("donkey bridge"), the German word for a memory trick.</p>
+</div>
+
+<main class="route" id="route">
+
+<div class="partlabel" data-part="A1.1 · Foundations">A1.1 · Foundations</div>
+
+<!-- 1 -->
+<section class="station" id="s1">
+  <div class="knot">1</div>
+  <div class="st-head"><div class="row"><h2>Sounds, spelling &amp; stress</h2><span class="tag">A1.1</span></div>
+  <p class="why">German is spelled almost exactly as it sounds. Learn these rules once and you can read any word aloud.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Letters</th><th>Sounds like</th><th>Example</th></tr>
+    <tr><td class="x">w</td><td>English v</td><td>Wasser, wo</td></tr>
+    <tr><td class="x">v</td><td>English f (in German words)</td><td>Vater, vier</td></tr>
+    <tr><td class="x">z · tz</td><td>ts</td><td>zehn, Platz</td></tr>
+    <tr><td class="x">j</td><td>English y</td><td>ja, jung</td></tr>
+    <tr><td class="x">s (before a vowel)</td><td>English z</td><td>Sonne, Sie</td></tr>
+    <tr><td class="x">sch</td><td>sh</td><td>schön, Schule</td></tr>
+    <tr><td class="x">sp · st (at start)</td><td>shp · sht</td><td>sprechen, Straße</td></tr>
+    <tr><td class="x">ch</td><td>soft hiss after e/i/ä/ö/ü, throaty after a/o/u</td><td>ich · acht</td></tr>
+    <tr><td class="x">-ig (at end)</td><td>like "ich"</td><td>zwanzig, richtig</td></tr>
+    <tr><td class="x">ei · ie</td><td>"eye" · "ee"</td><td>drei · vier</td></tr>
+    <tr><td class="x">eu · äu</td><td>"oy"</td><td>heute, Häuser</td></tr>
+    <tr><td class="x">au</td><td>"ow"</td><td>Haus, Frau</td></tr>
+    <tr><td class="x">ä · ö · ü</td><td>"eh" · say "e" with rounded lips · say "ee" with rounded lips</td><td>Käse · schön · über</td></tr>
+    <tr><td class="x">-er (at end)</td><td>"ah"</td><td>Vater, Lehrer</td></tr>
+    <tr><td class="x">b · d · g (at end)</td><td>p · t · k</td><td>gelb, Kind, Tag</td></tr>
+    <tr><td class="x">pf · qu</td><td>pf · kv</td><td>Apfel · Quatsch</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Long or short vowel?</h3>
+      <ul><li><b>Long</b> before an <b>h</b> (fahren), with a double vowel (Tee, Boot), or with <b>ie</b> (Bier).</li>
+      <li><b>Short</b> before a double consonant (kommen, Bett), <b>ck</b> (backen) or <b>tz</b> (Katze).</li></ul></div>
+    <div class="rule"><h3>ß or ss?</h3>
+      <p>After a <b>long</b> vowel or ei/au/eu, write <b>ß</b>: <em>Straße, heißen, groß</em>. After a <b>short</b> vowel, write <b>ss</b>: <em>Wasser, muss, Tschüss</em>. Switzerland never uses ß.</p></div>
+    <div class="rule"><h3>Stress</h3>
+      <p>Stress the <b>first syllable</b> (<em>KIN-der, AR-bei-ten</em>), with three exceptions:</p>
+      <ul><li><b>be-, ge-, er-, ver-, ent-</b> are never stressed: <em>be-SU-chen</em>.</li>
+      <li><b>-ieren</b> verbs: <em>stu-DIE-ren</em>.</li>
+      <li>Endings from other languages: <em>Na-ti-ON, Uni-ver-si-TÄT</em>.</li></ul>
+      <p>Separable prefixes always carry the stress: <em>AUF-stehen</em>.</p></div>
+    <div class="rule"><h3>Capital letters</h3>
+      <p>Capitalise every <b>noun</b>, the first word of a sentence and polite <b>Sie / Ihr / Ihnen</b>. Words like <em>ich</em>, days used as adverbs (<em>montags</em>) and adjectives stay lowercase. Languages are nouns: <em>Ich spreche Deutsch.</em></p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · ei or ie?</div>
+    <p>Say the <b>second</b> letter as you would in English. <b>ei</b> → "i" (eye): <em>drei, mein</em>. <b>ie</b> → "e" (ee): <em>vier, sie</em>.</p></div>
+  <label class="got"><input type="checkbox" id="c1"> I've got this</label>
+</section>
+
+<!-- 2 -->
+<section class="station" id="s2">
+  <div class="knot">2</div>
+  <div class="st-head"><div class="row"><h2>Introduce yourself: pronouns, sein, haben</h2><span class="tag">A1.1</span></div>
+  <p class="why">These two verbs are irregular, appear in nearly every sentence and later help form the past tense (station 14). Learn them by heart first.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Person</th><th>English</th><th>sein (to be)</th><th>haben (to have)</th></tr>
+    <tr><td class="x">ich</td><td>I</td><td>bin</td><td>habe</td></tr>
+    <tr><td class="x">du</td><td>you (one friend)</td><td>bist</td><td>hast</td></tr>
+    <tr><td class="x">er / sie / es</td><td>he / she / it</td><td>ist</td><td>hat</td></tr>
+    <tr><td class="x">wir</td><td>we</td><td>sind</td><td>haben</td></tr>
+    <tr><td class="x">ihr</td><td>you (several friends)</td><td>seid</td><td>habt</td></tr>
+    <tr><td class="x">sie / Sie</td><td>they / you (formal)</td><td>sind</td><td>haben</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>du or Sie?</h3>
+      <p><b>Sie</b> is for teachers, officials, shop staff and adults you don't know. Use it with <b>Herr / Frau + surname</b>. <b>du</b> is for friends, family, classmates and children, with first names. If unsure, use Sie and wait until they offer du: <em>"Wir können uns duzen."</em></p></div>
+    <div class="rule"><h3>The six intro sentences</h3>
+      <p class="ex">Ich heiße … / Mein Name ist …<br>Ich komme aus Indien.<br>Ich wohne in Berlin.<br>Ich bin 24 Jahre alt.<br>Ich spreche Englisch und ein bisschen Deutsch.<br>Ich bin Student / Studentin.</p>
+      <p class="note">Jobs take no article: <em>Ich bin Lehrerin</em>, not "eine Lehrerin".</p></div>
+    <div class="rule"><h3>Greetings</h3>
+      <p class="ex">Guten Morgen (till ~10) · Guten Tag · Guten Abend<br>Hallo / Hi (informal)<br>Auf Wiedersehen (formal) · Tschüss (informal)<br>Wie geht es Ihnen? (formal) · Wie geht's? (informal)<br>— Gut, danke. Und Ihnen / dir?</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · the three "sie"</div>
+    <p>Look at the verb. <b>sie ist</b> = she is. <b>sie sind</b> = they are. <b>Sie sind</b> (capital S) = you, polite. Polite Sie always uses the same verb form as "they".</p></div>
+  <label class="got"><input type="checkbox" id="c2"> I've got this</label>
+</section>
+
+<!-- 3 -->
+<section class="station" id="s3">
+  <div class="knot">3</div>
+  <div class="st-head"><div class="row"><h2>Present tense: regular verbs</h2><span class="tag">A1.1</span></div>
+  <p class="why">Almost every verb follows this pattern. Take the infinitive, remove <b>-en</b> (or just <b>-n</b>), then add the ending. The present tense also covers the future: <em>Morgen fahre ich nach Köln.</em></p></div>
+  <div class="grid2">
+    <div class="tbl"><table>
+      <tr><th></th><th>Ending</th><th>wohnen</th><th>arbeiten</th></tr>
+      <tr><td class="x">ich</td><td class="x hl">-e</td><td>wohne</td><td>arbeite</td></tr>
+      <tr><td class="x">du</td><td class="x hl">-st</td><td>wohnst</td><td>arbeit<b>e</b>st</td></tr>
+      <tr><td class="x">er/sie/es</td><td class="x hl">-t</td><td>wohnt</td><td>arbeit<b>e</b>t</td></tr>
+      <tr><td class="x">wir</td><td class="x hl">-en</td><td>wohnen</td><td>arbeiten</td></tr>
+      <tr><td class="x">ihr</td><td class="x hl">-t</td><td>wohnt</td><td>arbeit<b>e</b>t</td></tr>
+      <tr><td class="x">sie/Sie</td><td class="x hl">-en</td><td>wohnen</td><td>arbeiten</td></tr>
+    </table></div>
+    <div class="rule">
+      <h3>Small spelling rules</h3>
+      <ul>
+        <li>Stem ends in <b>-t / -d / -chn / -ffn</b>: add <b>e</b> before -st and -t. <em>du arbeitest, er findet, sie öffnet</em>.</li>
+        <li>Stem ends in <b>-s / -ß / -z / -x</b>: the du-form adds only <b>-t</b>. <em>du heißt, du tanzt, du reist</em>.</li>
+        <li>Infinitive ends in <b>-eln / -ern</b>: wir and sie add only <b>-n</b>. <em>wir wandern, ich sammle</em>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · chant it</div>
+    <p><b>"E – ST – T, EN – T – EN."</b> Say it like a rhythm ten times. <b>wir</b> and <b>sie/Sie</b> always look exactly like the infinitive, and <b>er</b> and <b>ihr</b> always end in -t.</p></div>
+  <label class="got"><input type="checkbox" id="c3"> I've got this</label>
+</section>
+
+<!-- 4 -->
+<section class="station" id="s4">
+  <div class="knot">4</div>
+  <div class="st-head"><div class="row"><h2>Word order: the verb is always No. 2</h2><span class="tag">A1.1</span></div>
+  <p class="why">This is the most important rule in German. Position 1 can be anything (the subject, a time, a place), but the verb stays in position 2. When something else comes first, the subject moves behind the verb.</p></div>
+  <div class="bracket"><table>
+    <tr><th>Position 1</th><th>Position 2 = verb</th><th>Rest</th></tr>
+    <tr><td>Ich</td><td class="v">lerne</td><td>heute Deutsch.</td></tr>
+    <tr><td>Heute</td><td class="v">lerne</td><td>ich Deutsch.</td></tr>
+    <tr><td>Deutsch</td><td class="v">lerne</td><td>ich heute.</td></tr>
+    <tr><td>Was</td><td class="v">lernst</td><td>du heute?</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Two kinds of questions</h3>
+      <ul><li><b>W-question</b>: W-word in position 1, verb in position 2. <em>Woher kommst du?</em></li>
+      <li><b>Yes/no question</b>: verb in position 1. <em>Kommst du aus Indien?</em></li></ul></div>
+    <div class="rule"><h3>The W-words</h3>
+      <p class="ex">wer = who · was = what · wo = where<br>woher = from where · wohin = to where<br>wann = when · wie = how · warum = why<br>wie viel(e) = how much / many · welche = which<br>wie lange = how long · um wie viel Uhr = at what time</p></div>
+    <div class="rule"><h3>ja · nein · doch</h3>
+      <p class="ex">Kommst du? — <b>Ja</b>. / <b>Nein</b>.<br>Kommst du <u>nicht</u>? — <b>Doch!</b> (Yes, I am!)<br>Kommst du nicht? — <b>Nein</b>. (No, I'm not.)</p>
+      <p class="note">Use <b>doch</b> to contradict a negative question or statement.</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · the trap</div>
+    <p><b>wer</b> sounds like "where" but means <b>who</b>, and <b>wo</b> means where. Remember: <em>"Wer is a person, wo is a place."</em> Also, <b>wann</b> = when (question) and <b>wenn</b> = if/when (station 23).</p></div>
+  <label class="got"><input type="checkbox" id="c4"> I've got this</label>
+</section>
+
+<!-- 5 -->
+<section class="station" id="s5">
+  <div class="knot">5</div>
+  <div class="st-head"><div class="row"><h2>Numbers, prices, phone numbers</h2><span class="tag">A1.1</span></div>
+  <p class="why">Two-digit numbers are read backwards, and numbers are written as one long word.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>0–20</h3>
+      <p class="ex">0 null · 1 eins · 2 zwei · 3 drei · 4 vier<br>5 fünf · 6 sechs · 7 sieben · 8 acht<br>9 neun · 10 zehn · 11 elf · 12 zwölf<br>13 dreizehn · 14 vierzehn · 15 fünfzehn<br>16 <b>sech</b>zehn · 17 <b>sieb</b>zehn<br>18 achtzehn · 19 neunzehn · 20 zwanzig</p></div>
+    <div class="rule"><h3>Tens and beyond</h3>
+      <p class="ex">30 drei<b>ß</b>ig (not -zig!) · 40 vierzig<br>50 fünfzig · 60 <b>sech</b>zig · 70 <b>sieb</b>zig<br>80 achtzig · 90 neunzig · 100 (ein)hundert<br>21 ein-und-zwanzig · 99 neun-und-neunzig<br>345 dreihundert-fünf-und-vierzig<br>1000 tausend · 1.000.000 eine Million</p></div>
+    <div class="rule"><h3>Writing numbers</h3>
+      <ul><li><b>Comma</b> for decimals and <b>dot</b> for thousands, the opposite of English: <em>3,50 €</em> · <em>1.200 €</em>.</li>
+      <li>3,50 € is said <em>drei Euro fünfzig</em>.</li>
+      <li>Years: 1998 = <em>neunzehnhundertachtundneunzig</em>, 2026 = <em>zweitausendsechsundzwanzig</em>.</li>
+      <li>Phone numbers are read digit by digit or in pairs. On the phone, 2 is often said <em>zwo</em> so it isn't confused with drei.</li>
+      <li><b>eins</b> is for counting. Before a noun it becomes <b>ein/eine</b>: <em>ein Kaffee</em>.</li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · four-and-twenty blackbirds</div>
+    <p>Like the old English rhyme "four-and-twenty blackbirds", German says the <b>small number first</b>: 24 = <em>vier-und-zwanzig</em>. When you write a number down while listening, write the second digit first, then the first.</p></div>
+  <label class="got"><input type="checkbox" id="c5"> I've got this</label>
+</section>
+
+<!-- 6 -->
+<section class="station" id="s6">
+  <div class="knot">6</div>
+  <div class="st-head"><div class="row"><h2>Nouns: gender, plural, compounds</h2><span class="tag">A1.1</span></div>
+  <p class="why">Every noun has a gender, and you can't always guess it. Learn each noun as a set of three: <b>article + noun + plural</b>, for example <span class="m">der</span> Tisch, die Tische. These endings help a lot:</p></div>
+  <div class="grid2">
+    <div class="rule"><h3 class="m">der · usually</h3>
+      <ul><li>male people and male jobs: der Vater, der Lehrer</li><li>days, months, seasons: der Montag, der Mai, der Winter</li><li>directions and weather: der Norden, der Regen</li><li>-er (a person or tool), -ismus, -ling</li><li>alcoholic drinks: der Wein (exception: das Bier)</li></ul></div>
+    <div class="rule"><h3 class="f">die · usually</h3>
+      <ul><li><b>-ung, -heit, -keit, -schaft</b> (always)</li><li>-ion, -tät, -ik, -ie, -ei, -ur</li><li>female people: die Lehrer<b>in</b>, die Mutter</li><li>most nouns in <b>-e</b> (≈ 90%): die Lampe</li><li>numbers as nouns: die Eins</li></ul></div>
+    <div class="rule"><h3 class="n">das · usually</h3>
+      <ul><li><b>-chen, -lein</b> (always): das Mädchen</li><li>-ment, -um, -o: das Zentrum, das Auto</li><li>verbs as nouns: das Essen, das Leben</li><li>most words with Ge-: das Gemüse</li><li>most countries and cities: (das) Deutschland</li><li>colours and languages as nouns: das Blau, das Deutsch</li></ul></div>
+  </div>
+  <div class="grid2">
+    <div class="rule"><h3>Plural: always <i>die</i></h3>
+      <p>In the plural every noun takes <b>die</b>. There are five ending patterns, so learn the plural with the noun:</p>
+      <div class="tbl"><table>
+        <tr><th>Ending</th><th>Typical for</th><th>Example</th></tr>
+        <tr><td class="x">-(e)n</td><td>almost all feminine</td><td>Lampe → Lampen, Frau → Frauen</td></tr>
+        <tr><td class="x">-e (¨)</td><td>many masculine</td><td>Tisch → Tische, Stuhl → Stühle</td></tr>
+        <tr><td class="x">-er (¨)</td><td>many short neuter</td><td>Kind → Kinder, Buch → Bücher</td></tr>
+        <tr><td class="x">– (¨)</td><td>-er, -el, -chen</td><td>Lehrer → Lehrer, Vater → Väter</td></tr>
+        <tr><td class="x">-s</td><td>-a/-o/-i/-y, loanwords</td><td>Auto → Autos, Handy → Handys</td></tr>
+      </table></div>
+      <p class="note">-in becomes <b>-innen</b>: Lehrerin → Lehrerinnen.</p></div>
+    <div class="rule"><h3>Compound nouns</h3>
+      <p>German glues nouns together. The <b>last</b> word decides the gender and the meaning. The first word only describes it.</p>
+      <p class="ex"><span class="n">das</span> Haus + <span class="f">die</span> Tür = <span class="f">die</span> Haustür<br><span class="f">die</span> Kinder + <span class="m">der</span> Garten = <span class="m">der</span> Kindergarten<br><span class="f">die</span> Wörter + <span class="n">das</span> Buch = <span class="n">das</span> Wörterbuch</p>
+      <p class="note">To read a long word, cut it into parts from the end.</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · colour your notes</div>
+    <p>Write <span class="m">der-nouns in blue</span>, <span class="f">die-nouns in red</span>, <span class="n">das-nouns in green</span> on flashcards. Most textbooks use the same colours. And remember that <em>das Mädchen</em> (the girl) is neuter only because of <b>-chen</b>. The ending beats the meaning.</p></div>
+  <label class="got"><input type="checkbox" id="c6"> I've got this</label>
+</section>
+
+<!-- 7 -->
+<section class="station" id="s7">
+  <div class="knot">7</div>
+  <div class="st-head"><div class="row"><h2>Articles &amp; negation: ein, kein, nicht</h2><span class="tag">A1.1</span></div>
+  <p class="why">"A" and "no" follow the gender too. Use <b>der</b> for something known or specific and <b>ein</b> for something new or unspecific. <em>Da ist <b>ein</b> Hund. <b>Der</b> Hund ist groß.</em></p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th class="m">masc.</th><th class="f">fem.</th><th class="n">neut.</th><th>plural</th></tr>
+    <tr><td class="x">the</td><td class="m">der</td><td class="f">die</td><td class="n">das</td><td>die</td></tr>
+    <tr><td class="x">a</td><td class="m">ein</td><td class="f">eine</td><td class="n">ein</td><td>– (no article)</td></tr>
+    <tr><td class="x">no / not a</td><td class="m">kein</td><td class="f">keine</td><td class="n">kein</td><td>keine</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>kein or nicht?</h3>
+      <p><b>kein</b> replaces <em>ein</em> or "no article" before a noun:<br><em>Ich habe <b>ein</b> Auto → Ich habe <b>kein</b> Auto.</em><br><em>Ich trinke Kaffee → Ich trinke <b>keinen</b> Kaffee.</em></p>
+      <p><b>nicht</b> is for everything else: verbs, adjectives, names and nouns with der/die/das or mein.<br><em>Ich komme <b>nicht</b>. Das ist <b>nicht</b> gut. Das ist <b>nicht</b> mein Buch.</em></p></div>
+    <div class="rule"><h3>Where does nicht go?</h3>
+      <ul><li>Negating the whole sentence: near the <b>end</b>, after objects and time. <em>Ich kaufe das Buch heute <b>nicht</b>.</em></li>
+      <li><b>Before</b> adjectives, places and phrases with prepositions. <em><b>nicht</b> gut · <b>nicht</b> in Berlin · <b>nicht</b> mit dem Bus</em></li>
+      <li><b>Before</b> the verb part at the end. <em>Ich kann <b>nicht</b> kommen. Ich habe es <b>nicht</b> gemacht.</em></li>
+      <li>Negating one word: put nicht right before it. <em><b>Nicht</b> ich, sondern du!</em></li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · kein = k + ein</div>
+    <p>If you could say <b>ein</b> (or nothing) before the noun, the negative is <b>k + ein</b>. Other little negatives: <em>nichts</em> (nothing), <em>niemand</em> (nobody), <em>nie</em> (never), <em>noch nicht</em> (not yet), <em>nicht mehr</em> (no longer).</p></div>
+  <label class="got"><input type="checkbox" id="c7"> I've got this</label>
+</section>
+
+<!-- 8 -->
+<section class="station" id="s8">
+  <div class="knot">8</div>
+  <div class="st-head"><div class="row"><h2>Akkusativ: only "der" changes</h2><span class="tag">A1.1</span></div>
+  <p class="why">The <b>Nominativ</b> is the doer (the subject). The <b>Akkusativ</b> is what the action happens to (the direct object). Ask <em>Wer?</em> for the Nominativ and <em>Wen? / Was?</em> for the Akkusativ.</p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th class="m">masc.</th><th class="f">fem.</th><th class="n">neut.</th><th>plural</th></tr>
+    <tr><td class="x">Nom.</td><td class="m">der / ein / kein</td><td class="f">die / eine</td><td class="n">das / ein</td><td>die / keine</td></tr>
+    <tr><td class="x">Akk.</td><td class="m"><u>den</u> / <u>einen</u> / <u>keinen</u></td><td class="f">die / eine</td><td class="n">das / ein</td><td>die / keine</td></tr>
+  </table></div>
+  <p class="ex"><span class="m">Der Mann</span> kauft <span class="m">den Tisch</span>. · Ich habe <span class="m">einen Bruder</span> und <span class="f">eine Schwester</span>.</p>
+  <div class="grid2">
+    <div class="rule"><h3>Verbs that always take Akkusativ</h3>
+      <p class="ex">haben · brauchen · kaufen · möchten · suchen<br>finden · essen · trinken · sehen · lesen<br>nehmen · bestellen · besuchen · fragen · kennen</p></div>
+    <div class="rule"><h3>es gibt + Akk.</h3>
+      <p>"There is / there are" is always <b>es gibt</b>, even with a plural: <em>Hier gibt es <b>einen</b> Park und viele Cafés.</em></p></div>
+    <div class="rule"><h3>man = one / you / people</h3>
+      <p><b>man</b> takes the <b>er-form</b>: <em>Wie schreibt <b>man</b> das? In Deutschland <b>isst man</b> spät zu Abend.</em></p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · "only the man changes"</div>
+    <p>In the Akkusativ <b>only masculine</b> changes: <b>der → den</b>, <b>ein → einen</b>, <b>kein → keinen</b>. Feminine, neuter and plural look exactly like the Nominativ. A clue: the Akkusativ has an <b>-n</b> in den, einen and ihn.</p></div>
+  <label class="got"><input type="checkbox" id="c8"> I've got this</label>
+</section>
+
+<!-- 9 -->
+<section class="station" id="s9">
+  <div class="knot">9</div>
+  <div class="st-head"><div class="row"><h2>Irregular present &amp; "liking"</h2><span class="tag">A1.1</span></div>
+  <p class="why">Some verbs change their vowel, but <b>only</b> in the du and er/sie/es forms. The other forms are regular.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Change</th><th>Infinitive</th><th>du</th><th>er/sie/es</th></tr>
+    <tr><td class="x">e → i</td><td>sprechen, essen, nehmen, geben, helfen, treffen</td><td>sprichst, isst, <b>nimmst</b>, gibst</td><td>spricht, isst, <b>nimmt</b>, gibt</td></tr>
+    <tr><td class="x">e → ie</td><td>lesen, sehen</td><td>liest, siehst</td><td>liest, sieht</td></tr>
+    <tr><td class="x">a → ä</td><td>fahren, schlafen, tragen, waschen</td><td>fährst, schläfst</td><td>fährt, schläft</td></tr>
+    <tr><td class="x">au → äu</td><td>laufen</td><td>läufst</td><td>läuft</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>wissen (know a fact)</th><th>werden (become)</th><th>mögen (like)</th></tr>
+    <tr><td class="x">ich</td><td>weiß</td><td>werde</td><td>mag</td></tr>
+    <tr><td class="x">du</td><td>weißt</td><td>wirst</td><td>magst</td></tr>
+    <tr><td class="x">er/sie/es</td><td>weiß</td><td>wird</td><td>mag</td></tr>
+    <tr><td class="x">wir</td><td>wissen</td><td>werden</td><td>mögen</td></tr>
+    <tr><td class="x">ihr</td><td>wisst</td><td>werdet</td><td>mögt</td></tr>
+    <tr><td class="x">sie/Sie</td><td>wissen</td><td>werden</td><td>mögen</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>gern · mögen · möchten</h3>
+      <ul><li><b>verb + gern</b>: you like <u>doing</u> something. <em>Ich spiele <b>gern</b> Fußball.</em> Negative: <em>nicht gern</em>.</li>
+      <li><b>mögen + noun</b>: you like a <u>thing or person</u>. <em>Ich <b>mag</b> Pizza.</em></li>
+      <li><b>möchten</b>: you'd like something <u>now</u>, a polite wish. <em>Ich <b>möchte</b> einen Tee.</em></li></ul></div>
+    <div class="rule"><h3>wissen or kennen?</h3>
+      <p><b>wissen</b> is for facts and goes with a clause: <em>Ich weiß, wo er wohnt.</em><br><b>kennen</b> is for people, places and things you've met: <em>Ich kenne Anna. Kennst du Berlin?</em></p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · only the middle changes</div>
+    <p>In the conjugation table, only rows 2 and 3 (du, er) change. Learn these verbs as <em>fahren – du fährst – er fährt</em> and skip the rest.</p></div>
+  <label class="got"><input type="checkbox" id="c9"> I've got this</label>
+</section>
+
+<!-- 10 -->
+<section class="station" id="s10">
+  <div class="knot">10</div>
+  <div class="st-head"><div class="row"><h2>Time: clock, days, dates</h2><span class="tag">A1.1</span></div>
+  <p class="why">The usual trap is "halb": it points to the <b>next</b> hour.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>Clock</h3>
+      <p class="ex">Wie spät ist es? / Wie viel Uhr ist es?<br>— Es ist …<br><br>2:00 zwei (Uhr)<br>2:10 zehn nach zwei<br>2:15 Viertel nach zwei<br>2:25 fünf vor halb drei<br>2:30 <b>halb drei</b><br>2:35 fünf nach halb drei<br>2:45 Viertel vor drei<br>14:30 vierzehn Uhr dreißig (official)</p></div>
+    <div class="rule"><h3>Which little word?</h3>
+      <p class="ex"><b>um</b> 8 Uhr (clock time)<br><b>am</b> Montag · am Wochenende · am 3. Mai<br><b>am</b> Morgen / Vormittag / Mittag /<br>   Nachmittag / Abend<br><b>in der</b> Nacht (exception!)<br><b>im</b> Mai · im Sommer<br><b>von</b> 9 <b>bis</b> 17 Uhr<br>— (no word) 2026: <em>2026 war ich in Berlin.</em></p>
+      <p class="note">With -s it means "every": <em>montags</em> = every Monday, <em>abends</em> = every evening.</p></div>
+    <div class="rule"><h3>Dates &amp; ordinals</h3>
+      <ul><li>1.–19.: add <b>-te</b> → <em>zweite, vierte</em>. 20. and up: add <b>-ste</b> → <em>zwanzigste</em>.</li>
+      <li>Irregular: <b>erste, dritte, siebte</b> (and achte).</li>
+      <li>A dot after a number means it's an ordinal: <em>3.</em> = dritte.</li>
+      <li><em>Heute ist <b>der</b> 3. Mai.</em> · <em>Ich komme <b>am</b> 3. Mai.</em> (am dritten Mai)</li>
+      <li>Dates are written day.month.year: <b>09.11.2026</b>.</li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · um, am, im</div>
+    <p>From small to big: a time on the <b>U</b>hr gets <b>um</b>, a day gets <b>am</b>, a month or season gets <b>im</b>. For "halb", think of it as "half <u>on the way to</u> three".</p></div>
+  <label class="got"><input type="checkbox" id="c10"> I've got this</label>
+</section>
+
+<!-- 11 -->
+<section class="station" id="s11">
+  <div class="knot">11</div>
+  <div class="st-head"><div class="row"><h2>Separable verbs &amp; the sentence bracket</h2><span class="tag">A1.1</span></div>
+  <p class="why">Verbs like <em>aufstehen, einkaufen, anrufen, fernsehen, mitkommen</em> split in two. The prefix jumps to the <b>end</b>. This bracket (the <em>Satzklammer</em>) is the shape you'll use for modals (12), the Perfekt (14) and more.</p></div>
+  <div class="bracket"><table>
+    <tr><th>Pos. 1</th><th>Pos. 2</th><th>Middle</th><th>End</th></tr>
+    <tr><td>Ich</td><td class="v">stehe</td><td>um 7 Uhr</td><td class="v">auf.</td></tr>
+    <tr><td>Am Samstag</td><td class="v">kaufe</td><td>ich im Supermarkt</td><td class="v">ein.</td></tr>
+    <tr><td>—</td><td class="v">Rufst</td><td>du mich morgen</td><td class="v">an?</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Separable prefixes (they split)</h3>
+      <p class="ex">ab- · an- · auf- · aus- · ein- · mit-<br>nach- · vor- · weg- · zu- · zurück- · fern-</p>
+      <p class="note">They're real words (auf, mit, aus…) and are <b>stressed</b>: AUF-stehen. Dictionaries show them as <em>auf|stehen</em> or mark them <em>trennb.</em></p></div>
+    <div class="rule"><h3>Inseparable prefixes (they never split)</h3>
+      <p class="ex">be- · emp- · ent- · er- · ge- · ver- · zer-</p>
+      <p class="note">These aren't words on their own and aren't stressed: <em>Ich <b>besuche</b> dich. Ich <b>verstehe</b> das.</em></p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · two hands</div>
+    <p>Picture the verb as two hands holding the sentence: the left hand at position 2, the right hand at the end, and everything else in between. If the prefix is a real word you can say on its own (auf, an, mit), it splits.</p></div>
+  <label class="got"><input type="checkbox" id="c11"> I've got this</label>
+</section>
+
+<!-- 12 -->
+<section class="station" id="s12">
+  <div class="knot">12</div>
+  <div class="st-head"><div class="row"><h2>Modal verbs</h2><span class="tag">A1.1</span></div>
+  <p class="why">It's the same bracket as station 11. The modal verb goes to position 2 and the second verb goes to the end, unchanged (infinitive).</p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>können<br>can</th><th>müssen<br>must</th><th>wollen<br>want</th><th>möchten<br>would like</th><th>dürfen<br>may</th><th>sollen<br>should</th></tr>
+    <tr><td class="x">ich</td><td>kann</td><td>muss</td><td>will</td><td>möchte</td><td>darf</td><td>soll</td></tr>
+    <tr><td class="x">du</td><td>kannst</td><td>musst</td><td>willst</td><td>möchtest</td><td>darfst</td><td>sollst</td></tr>
+    <tr><td class="x">er/sie/es</td><td>kann</td><td>muss</td><td>will</td><td>möchte</td><td>darf</td><td>soll</td></tr>
+    <tr><td class="x">wir</td><td>können</td><td>müssen</td><td>wollen</td><td>möchten</td><td>dürfen</td><td>sollen</td></tr>
+    <tr><td class="x">ihr</td><td>könnt</td><td>müsst</td><td>wollt</td><td>möchtet</td><td>dürft</td><td>sollt</td></tr>
+    <tr><td class="x">sie/Sie</td><td>können</td><td>müssen</td><td>wollen</td><td>möchten</td><td>dürfen</td><td>sollen</td></tr>
+  </table></div>
+  <div class="bracket"><table>
+    <tr><td>Ich</td><td class="v">kann</td><td>heute nicht</td><td class="v">kommen.</td></tr>
+    <tr><td>Wir</td><td class="v">müssen</td><td>morgen früh</td><td class="v">aufstehen.</td></tr>
+    <tr><td>Hier</td><td class="v">darf</td><td>man nicht</td><td class="v">rauchen.</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Meanings</h3>
+      <ul><li><b>können</b>: ability or possibility. <em>Ich kann schwimmen.</em></li>
+      <li><b>müssen</b>: necessity. <em>Ich muss arbeiten.</em></li>
+      <li><b>nicht müssen</b> = don't <u>have to</u>. <b>nicht dürfen</b> = must <u>not</u>.</li>
+      <li><b>dürfen</b>: permission. <b>sollen</b>: someone else says so.</li>
+      <li><b>wollen</b> is a strong want. <b>möchten</b> is a polite one.</li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · ich = er</div>
+    <p>With modals, <b>ich</b> and <b>er/sie/es</b> are identical with <b>no ending</b> (<em>ich kann, er kann</em>), and the singular loses its umlaut (können → kann). Trap: <b>ich will</b> = "I <u>want</u>", not "I will".</p></div>
+  <label class="got"><input type="checkbox" id="c12"> I've got this</label>
+</section>
+
+<!-- 13 -->
+<section class="station" id="s13">
+  <div class="knot">13</div>
+  <div class="st-head"><div class="row"><h2>Connecting sentences &amp; the middle</h2><span class="tag">A1.1 / A1.2</span></div>
+  <p class="why">Little connectors either leave the word order alone or count as position 1, so the verb comes right after them.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>Position 0 · nothing changes</h3>
+      <p class="ex"><b>A</b>ber · <b>D</b>enn · <b>U</b>nd · <b>S</b>ondern · <b>O</b>der</p>
+      <p><em>Ich bin müde, <b>aber</b> ich <u>lerne</u>.</em><br><em>Ich lerne, <b>denn</b> ich <u>habe</u> morgen einen Test.</em></p>
+      <p class="note"><b>sondern</b> = "but rather", used after a negative: <em>nicht Tee, sondern Kaffee</em>.</p></div>
+    <div class="rule"><h3>Position 1 · verb comes next</h3>
+      <p class="ex">dann · danach · deshalb · trotzdem<br>zuerst · später · also</p>
+      <p><em>Zuerst frühstücke ich, <b>dann</b> <u>gehe</u> ich zur Uni.</em><br><em>Ich bin krank, <b>deshalb</b> <u>bleibe</u> ich zu Hause.</em></p></div>
+    <div class="rule"><h3>Order in the middle: TeKaMoLo</h3>
+      <p class="ex"><b>Te</b>mporal (when) → <b>Ka</b>usal (why)<br>→ <b>Mo</b>dal (how) → <b>Lo</b>kal (where)</p>
+      <p><em>Ich fahre <u>morgen</u> <u>mit dem Zug</u> <u>nach Berlin</u>.</em></p>
+      <p class="note">Rule of thumb: when → how → where.</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · ADUSO</div>
+    <p><b>ADUSO</b> (aber, denn, und, sondern, oder) are the five words that sit at <b>position 0</b> and change nothing. Use a comma before aber, denn and sondern. Every other connector at A1 either takes position 1 (dann, deshalb) or sends the verb to the end (weil, dass, wenn — station 23).</p></div>
+  <label class="got"><input type="checkbox" id="c13"> I've got this</label>
+</section>
+
+<div class="partlabel" data-part="A1.2 · Building on it">A1.2 · Building on it</div>
+
+<!-- 14 -->
+<section class="station" id="s14">
+  <div class="knot">14</div>
+  <div class="st-head"><div class="row"><h2>Perfekt: talking about the past</h2><span class="tag">A1.2</span></div>
+  <p class="why">The bracket again. <b>haben</b> or <b>sein</b> (station 2) goes to position 2 and the <b>Partizip II</b> goes to the end. In speech, Germans use this for almost every past event.</p></div>
+  <div class="bracket"><table>
+    <tr><td>Ich</td><td class="v">habe</td><td>gestern Pizza</td><td class="v">gegessen.</td></tr>
+    <tr><td>Wir</td><td class="v">sind</td><td>am Wochenende nach Hamburg</td><td class="v">gefahren.</td></tr>
+    <tr><td>Wann</td><td class="v">bist</td><td>du heute</td><td class="v">aufgestanden?</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Building the Partizip II</h3>
+      <ul><li>regular: <b>ge</b> + stem + <b>t</b> → <em>machen → gemacht, arbeiten → gearbeitet</em></li>
+      <li>irregular: <b>ge</b> + stem + <b>en</b>, often with a vowel change → <em>gegessen, getrunken</em></li>
+      <li>separable: <b>ge</b> goes in the middle → <em>ein<b>ge</b>kauft, auf<b>ge</b>standen</em></li>
+      <li><b>no ge-</b> with be-, ver-, er-, ent-, emp-, zer- and <b>-ieren</b> → <em>besucht, verstanden, studiert</em></li></ul></div>
+    <div class="rule"><h3>haben or sein?</h3>
+      <p>Most verbs take <b>haben</b>. Verbs take <b>sein</b> when:</p>
+      <ul><li>you move from A to B: <em>gehen, fahren, kommen, fliegen, laufen</em></li>
+      <li>your state changes: <em>aufstehen, einschlafen, aufwachen, werden, sterben</em></li>
+      <li>plus <em>sein, bleiben, passieren</em></li></ul></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Infinitive</th><th>Perfekt</th><th>Infinitive</th><th>Perfekt</th></tr>
+    <tr><td>essen</td><td>hat gegessen</td><td>gehen</td><td><b>ist</b> gegangen</td></tr>
+    <tr><td>trinken</td><td>hat getrunken</td><td>kommen</td><td><b>ist</b> gekommen</td></tr>
+    <tr><td>schlafen</td><td>hat geschlafen</td><td>fahren</td><td><b>ist</b> gefahren</td></tr>
+    <tr><td>lesen</td><td>hat gelesen</td><td>fliegen</td><td><b>ist</b> geflogen</td></tr>
+    <tr><td>sehen</td><td>hat gesehen</td><td>laufen</td><td><b>ist</b> gelaufen</td></tr>
+    <tr><td>schreiben</td><td>hat geschrieben</td><td>bleiben</td><td><b>ist</b> geblieben</td></tr>
+    <tr><td>sprechen</td><td>hat gesprochen</td><td>sein</td><td><b>ist</b> gewesen</td></tr>
+    <tr><td>nehmen</td><td>hat genommen</td><td>werden</td><td><b>ist</b> geworden</td></tr>
+    <tr><td>finden</td><td>hat gefunden</td><td>aufstehen</td><td><b>ist</b> aufgestanden</td></tr>
+    <tr><td>treffen</td><td>hat getroffen</td><td>passieren</td><td><b>ist</b> passiert</td></tr>
+    <tr><td>helfen</td><td>hat geholfen</td><td>anrufen</td><td>hat angerufen</td></tr>
+    <tr><td>geben</td><td>hat gegeben</td><td>verstehen</td><td>hat verstanden</td></tr>
+    <tr><td>bringen</td><td>hat gebracht</td><td>beginnen</td><td>hat begonnen</td></tr>
+    <tr><td>denken</td><td>hat gedacht</td><td>wissen</td><td>hat gewusst</td></tr>
+  </table></div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · sein = your feet move</div>
+    <p>If your body moves somewhere or your state changes, use <b>sein</b>. Otherwise use <b>haben</b>. Learn irregular verbs in sets of three: <em>essen – isst – hat gegessen</em>.</p></div>
+  <label class="got"><input type="checkbox" id="c14"> I've got this</label>
+</section>
+
+<!-- 15 -->
+<section class="station" id="s15">
+  <div class="knot">15</div>
+  <div class="st-head"><div class="row"><h2>war &amp; hatte (Präteritum)</h2><span class="tag">A1.2</span></div>
+  <p class="why">For <b>sein</b>, <b>haben</b> and the <b>modal verbs</b>, Germans use the simple past (Präteritum) instead of the Perfekt, even in speech. Say <em>Ich war krank</em>, not <em>Ich bin krank gewesen</em>.</p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>sein</th><th>haben</th><th>können</th><th>müssen</th><th>wollen</th></tr>
+    <tr><td class="x">ich</td><td>war</td><td>hatte</td><td>konnte</td><td>musste</td><td>wollte</td></tr>
+    <tr><td class="x">du</td><td>warst</td><td>hattest</td><td>konntest</td><td>musstest</td><td>wolltest</td></tr>
+    <tr><td class="x">er/sie/es</td><td>war</td><td>hatte</td><td>konnte</td><td>musste</td><td>wollte</td></tr>
+    <tr><td class="x">wir</td><td>waren</td><td>hatten</td><td>konnten</td><td>mussten</td><td>wollten</td></tr>
+    <tr><td class="x">ihr</td><td>wart</td><td>hattet</td><td>konntet</td><td>musstet</td><td>wolltet</td></tr>
+    <tr><td class="x">sie/Sie</td><td>waren</td><td>hatten</td><td>konnten</td><td>mussten</td><td>wollten</td></tr>
+  </table></div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · drop the umlaut, add -te</div>
+    <p>Modal past = <b>no umlaut + te</b>: können → <b>konnte</b>, müssen → <b>musste</b>, dürfen → <b>durfte</b>. Like the present-tense modals, <b>ich = er</b> with no extra ending. Ordinary verbs in the past use the Perfekt (station 14).</p></div>
+  <label class="got"><input type="checkbox" id="c15"> I've got this</label>
+</section>
+
+<!-- 16 -->
+<section class="station" id="s16">
+  <div class="knot">16</div>
+  <div class="st-head"><div class="row"><h2>Dativ: the receiver</h2><span class="tag">A1.2</span></div>
+  <p class="why">The third case. It answers <em>Wem?</em> (to whom?) and follows certain verbs and prepositions. <em>Ich gebe <b>dem Mann</b> (the receiver) <b>das Buch</b> (the thing).</em></p></div>
+  <div class="tbl"><table>
+    <tr><th></th><th class="m">masc.</th><th class="f">fem.</th><th class="n">neut.</th><th>plural</th></tr>
+    <tr><td class="x">Nom.</td><td class="m">der / ein</td><td class="f">die / eine</td><td class="n">das / ein</td><td>die / keine</td></tr>
+    <tr><td class="x">Akk.</td><td class="m">den / einen</td><td class="f">die / eine</td><td class="n">das / ein</td><td>die / keine</td></tr>
+    <tr><td class="x">Dat.</td><td class="m">dem / einem</td><td class="f">der / einer</td><td class="n">dem / einem</td><td>den / keinen (+n)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Nom.</th><td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie / Sie</td></tr>
+    <tr><th>Akk.</th><td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie / Sie</td></tr>
+    <tr><th>Dat.</th><td>mir</td><td>dir</td><td>ihm</td><td>ihr</td><td>ihm</td><td>uns</td><td>euch</td><td>ihnen / Ihnen</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Verbs that take Dativ</h3>
+      <p class="ex">helfen · danken · gehören · gefallen<br>schmecken · passen · gratulieren · antworten</p>
+      <p><em>Ich helfe <b>dir</b>. Das Kleid gefällt <b>mir</b>. Das gehört <b>ihm</b>.</em></p></div>
+    <div class="rule"><h3>Fixed Dativ phrases</h3>
+      <p class="ex">Wie geht es <b>dir</b> / <b>Ihnen</b>?<br><b>Mir</b> ist kalt / warm / schlecht.<br><b>Mir</b> tut der Kopf weh.<br>Es tut <b>mir</b> leid.</p></div>
+    <div class="rule"><h3>Two objects</h3>
+      <p>With two nouns, the person (Dat.) comes before the thing (Akk.): <em>Ich gebe <b>dem Kind</b> den Ball.</em><br>When the thing is a pronoun, it comes first: <em>Ich gebe <b>ihn</b> dem Kind.</em></p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · M-R-M-N</div>
+    <p>The Dativ endings for masc / fem / neut / plural are d<b>em</b>, d<b>er</b>, d<b>em</b>, d<b>en</b>: <b>M-R-M-N</b>. Masculine and neuter are always the same in the Dativ. Plural nouns get an extra <b>-n</b>: <em>mit den Kinder<b>n</b></em> (except plurals ending in -s or -n).</p></div>
+  <label class="got"><input type="checkbox" id="c16"> I've got this</label>
+</section>
+
+<!-- 17 -->
+<section class="station" id="s17">
+  <div class="knot">17</div>
+  <div class="st-head"><div class="row"><h2>Possessives, "of" &amp; the article families</h2><span class="tag">A1.2</span></div>
+  <p class="why">Every article-like word belongs to one of two families. Know the family and you know the endings.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>Possessives</h3>
+      <p class="ex">ich → mein · du → dein<br>er / es → sein · sie → ihr<br>wir → unser · ihr → euer<br>sie → ihr · Sie → Ihr</p>
+      <p class="note">They take the endings of <b>ein</b>: <em>mein<b>e</b> Mutter, mein<b>en</b> Vater (Akk.), mit mein<b>em</b> Bruder (Dat.)</em>. euer loses an e: <em>eure</em>.</p></div>
+    <div class="rule"><h3>"of" at A1</h3>
+      <ul><li>With names, add <b>-s</b> and no apostrophe: <em>Annas Handy, Peters Auto</em>.</li>
+      <li>For everything else, use <b>von + Dativ</b>: <em>das Auto <b>von meinem</b> Vater</em>.</li></ul>
+      <p class="note">The real Genitiv case (<em>des Vaters</em>) comes at A2.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Family</th><th>Members</th><th>Endings like</th></tr>
+    <tr><td><b>der-words</b></td><td>der, dieser (this), welcher (which), jeder (every)</td><td>der / die / das / dem…: <em>dies<b>en</b> Mann, welch<b>e</b> Farbe?</em></td></tr>
+    <tr><td><b>ein-words</b></td><td>ein, kein, mein, dein, sein, ihr, unser, euer, Ihr</td><td>ein / eine / ein / einem…: <em>unser<b>en</b> Sohn</em></td></tr>
+  </table></div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · two families, one table</div>
+    <p>Learn the one article table in station 16 by heart. Every der-word copies the der-row, and every ein-word copies the ein-row. Swap the beginning and keep the ending.</p></div>
+  <label class="got"><input type="checkbox" id="c17"> I've got this</label>
+</section>
+
+<!-- 18 -->
+<section class="station" id="s18">
+  <div class="knot">18</div>
+  <div class="st-head"><div class="row"><h2>Prepositions decide the case</h2><span class="tag">A1.2</span></div>
+  <p class="why">Some little words always force one case. Learn the lists like songs and you won't have to guess.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>Always Akkusativ</h3>
+      <p class="ex"><b>d</b>urch · <b>o</b>hne · <b>g</b>egen · <b>f</b>ür · <b>u</b>m (+ bis)</p>
+      <p class="note">Eselsbrücke: <b>DOGFU</b>. <em>Das ist für <b>dich</b>. Wir gehen durch <b>den</b> Park.</em></p></div>
+    <div class="rule"><h3>Always Dativ</h3>
+      <p class="ex">aus · bei · mit · nach · seit · von · zu<br>(+ gegenüber, ab)</p>
+      <p class="note">Sing it to the tune of the <em>Blue Danube</em> waltz: "aus-bei-mit, nach-seit-von-zu". <em>Ich fahre mit <b>dem</b> Bus.</em></p></div>
+    <div class="rule"><h3>Two-way: depends on the question</h3>
+      <p class="ex">in · an · auf · über · unter<br>vor · hinter · neben · zwischen</p>
+      <p class="note"><b>Wo?</b> (location) → Dativ: <em>Das Buch liegt auf <b>dem</b> Tisch.</em><br><b>Wohin?</b> (movement) → Akkusativ: <em>Ich lege das Buch auf <b>den</b> Tisch.</em></p></div>
+  </div>
+  <div class="grid2">
+    <div class="rule"><h3>Time prepositions</h3>
+      <ul><li><b>vor</b> + Dat. = ago: <em>vor zwei Jahren</em></li>
+      <li><b>seit</b> + Dat. = since or for, still true now. Use the <b>present</b> tense: <em>Ich lerne <b>seit</b> drei Monaten Deutsch.</em></li>
+      <li><b>in</b> + Dat. = in (future): <em>in einer Woche</em></li>
+      <li><b>nach</b> + Dat. = after: <em>nach dem Essen</em></li>
+      <li><b>ab</b> = from (on): <em>ab Montag</em> · <b>bis</b> = until: <em>bis Freitag</em></li>
+      <li><b>für</b> + Akk. = for a planned period: <em>für zwei Wochen</em></li></ul></div>
+    <div class="rule"><h3>Short forms you'll see everywhere</h3>
+      <p class="ex">im = in dem · ins = in das<br>am = an dem · ans = an das<br>zum = zu dem · zur = zu der<br>beim = bei dem · vom = von dem</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · wo vs wohin</div>
+    <p><b>Wo</b>hin has more letters, the same way <b>Akk</b>usativ is the case of movement. Wo is standing still → Dativ. Wohin is going somewhere → Akkusativ.</p></div>
+  <label class="got"><input type="checkbox" id="c18"> I've got this</label>
+</section>
+
+<!-- 19 -->
+<section class="station" id="s19">
+  <div class="knot">19</div>
+  <div class="st-head"><div class="row"><h2>Places: wo? wohin? woher?</h2><span class="tag">A1.2</span></div>
+  <p class="why">The kind of place decides which preposition you use. Read across a row: <em>I'm going there · I'm there · I'm coming from there</em>.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Kind of place</th><th>Wohin? (to)</th><th>Wo? (at)</th><th>Woher? (from)</th></tr>
+    <tr><td>City, country without article</td><td><b>nach</b> Berlin / Indien</td><td><b>in</b> Berlin</td><td><b>aus</b> Berlin</td></tr>
+    <tr><td>Country with article</td><td><b>in die</b> Schweiz / Türkei, <b>in die</b> USA</td><td><b>in der</b> Schweiz, <b>in den</b> USA</td><td><b>aus der</b> Schweiz</td></tr>
+    <tr><td>Building / room you enter</td><td><b>ins</b> Kino, <b>in die</b> Küche</td><td><b>im</b> Kino, <b>in der</b> Küche</td><td><b>aus dem</b> Kino</td></tr>
+    <tr><td>Person, doctor, shop, institution</td><td><b>zu</b> Anna, <b>zum</b> Arzt, <b>zur</b> Post</td><td><b>bei</b> Anna, <b>beim</b> Arzt</td><td><b>von</b> Anna, <b>vom</b> Arzt</td></tr>
+    <tr><td>Water, edge, border</td><td><b>ans</b> Meer, <b>an den</b> See</td><td><b>am</b> Meer, <b>am</b> See</td><td><b>vom</b> Meer</td></tr>
+    <tr><td>Open area, event, island</td><td><b>auf den</b> Markt, <b>auf eine</b> Party</td><td><b>auf dem</b> Markt</td><td><b>vom</b> Markt</td></tr>
+    <tr><td>Home</td><td><b>nach Hause</b></td><td><b>zu Hause</b></td><td><b>von zu Hause</b></td></tr>
+  </table></div>
+  <div class="rule"><h3>Countries with an article (learn these)</h3>
+    <p><span class="f">die</span> Schweiz, Türkei, Ukraine, Slowakei · <span class="m">der</span> Iran, Irak, Libanon · <b>die</b> USA, Niederlande (plural). All the others have no article: <em>Deutschland, Indien, China, Spanien</em>.</p></div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · aus → in → nach</div>
+    <p>You come <b>aus</b> Indien, live <b>in</b> Deutschland and fly <b>nach</b> Spanien. Everything in this table is <b>Dativ</b> except <b>in / an / auf</b> in the Wohin column, which take Akkusativ (station 18).</p></div>
+  <label class="got"><input type="checkbox" id="c19"> I've got this</label>
+</section>
+
+<!-- 20 -->
+<section class="station" id="s20">
+  <div class="knot">20</div>
+  <div class="st-head"><div class="row"><h2>Imperative: instructions &amp; requests</h2><span class="tag">A1.2</span></div>
+  <p class="why">Your textbook's instructions use these: <em>Lesen Sie! Hör zu! Ergänzt!</em> The verb goes first.</p></div>
+  <div class="tbl"><table>
+    <tr><th>Form</th><th>How to build it</th><th>kommen</th><th>nehmen</th><th>aufstehen</th><th>sein</th></tr>
+    <tr><td class="x">Sie</td><td>Sie-form, verb first</td><td>Kommen Sie!</td><td>Nehmen Sie!</td><td>Stehen Sie auf!</td><td>Seien Sie …!</td></tr>
+    <tr><td class="x">ihr</td><td>ihr-form without "ihr"</td><td>Kommt!</td><td>Nehmt!</td><td>Steht auf!</td><td>Seid …!</td></tr>
+    <tr><td class="x">du</td><td>du-form minus <b>-st</b>, no "du"</td><td>Komm!</td><td>Nimm!</td><td>Steh auf!</td><td>Sei …!</td></tr>
+    <tr><td class="x">wir</td><td>wir-form, verb first</td><td>Kommen wir!</td><td>Nehmen wir!</td><td>Stehen wir auf!</td><td>Seien wir …!</td></tr>
+  </table></div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · chop the -st</div>
+    <p>Take the du-form and cut off <b>-st</b>: du nimmst → <b>Nimm!</b> · du liest → <b>Lies!</b> The e→i change stays, but an <b>a→ä umlaut disappears</b>: du fährst → <b>Fahr!</b> Add <b>bitte</b> or <b>mal</b> to sound friendly: <em>Komm mal bitte!</em></p></div>
+  <label class="got"><input type="checkbox" id="c20"> I've got this</label>
+</section>
+
+<!-- 21 -->
+<section class="station" id="s21">
+  <div class="knot">21</div>
+  <div class="st-head"><div class="row"><h2>Comparing things</h2><span class="tag">A1.2</span></div>
+  <p class="why">It works almost like English "-er / -est".</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>The pattern</h3>
+      <p class="ex">schnell → schnell<b>er</b> → am schnell<b>sten</b><br>alt → <b>ä</b>lter → am <b>ä</b>lte<b>sten</b><br>groß → gr<b>ö</b>ßer → am gr<b>ö</b>ßten<br>jung → j<b>ü</b>nger → am j<b>ü</b>ngsten</p>
+      <ul><li>Short adjectives with a, o, u often add an umlaut.</li>
+      <li>After -t, -d, -s, -ß, -z, the superlative gets <b>-esten</b>: <em>am ältesten</em>.</li></ul></div>
+    <div class="rule"><h3>Irregular (learn these four)</h3>
+      <p class="ex">gut → <b>besser</b> → am <b>besten</b><br>viel → <b>mehr</b> → am <b>meisten</b><br>gern → <b>lieber</b> → am <b>liebsten</b><br>hoch → höher → am höchsten</p>
+      <p><em>Ich trinke gern Tee, lieber Kaffee und am liebsten Wasser.</em></p></div>
+    <div class="rule"><h3>als or wie?</h3>
+      <ul><li><b>different</b> → comparative + <b>als</b>: <em>Berlin ist größer <b>als</b> Köln.</em></li>
+      <li><b>equal</b> → <b>so … wie</b>: <em>Ich bin <b>so</b> alt <b>wie</b> du.</em></li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · als = alles anders</div>
+    <p><b>als</b> → <b>a</b>lles <b>a</b>nders (everything's different). <b>wie</b> → <b>w</b>ie gleich (just the same).</p></div>
+  <label class="got"><input type="checkbox" id="c21"> I've got this</label>
+</section>
+
+<!-- 22 -->
+<section class="station" id="s22">
+  <div class="knot">22</div>
+  <div class="st-head"><div class="row"><h2>Being polite: requests, shops, emails</h2><span class="tag">A1.2</span></div>
+  <p class="why">A1 exams always include a short message or email and a shop or appointment dialogue. These fixed phrases cover them.</p></div>
+  <div class="grid2">
+    <div class="rule"><h3>Polite requests</h3>
+      <p class="ex">Ich <b>hätte gern</b> einen Kaffee.<br>Ich <b>möchte</b> einen Termin.<br><b>Könnten</b> Sie mir bitte helfen?<br><b>Würden</b> Sie bitte das Fenster öffnen?<br><b>Darf</b> ich hier sitzen?</p></div>
+    <div class="rule"><h3>Shop &amp; café</h3>
+      <p class="ex">Was kostet das? / Wie viel kostet …?<br>Ich nehme den Salat.<br>Haben Sie das in Größe M?<br>Zahlen, bitte! / Die Rechnung, bitte.<br>Zusammen oder getrennt?<br>Kann ich mit Karte zahlen?</p></div>
+  </div>
+  <div class="grid2">
+    <div class="rule"><h3>Formal email</h3>
+      <p class="ex">Sehr geehrte Frau Müller, (to a woman)<br>Sehr geehrter Herr Müller, (to a man)<br>Sehr geehrte Damen und Herren, (unknown)<br><br>ich <i>(lowercase!)</i> möchte einen Termin …<br><br>Mit freundlichen Grüßen<br>Ravi Kumar</p></div>
+    <div class="rule"><h3>Informal email</h3>
+      <p class="ex">Liebe Anna, (to a woman)<br>Lieber Tom, (to a man)<br>Hallo Anna, (neutral)<br><br>vielen Dank für deine Mail …<br><br>Viele Grüße / Liebe Grüße<br>Ravi</p></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · comma, then lowercase</div>
+    <p>After the greeting put a <b>comma</b>, and the next line starts <b>lowercase</b> (unless it's a noun or Sie). There's no comma after <em>Mit freundlichen Grüßen</em>. Also: <b>Liebe</b> for women, <b>Lieber</b> for men. The ending follows the gender, like the articles.</p></div>
+  <label class="got"><input type="checkbox" id="c22"> I've got this</label>
+</section>
+
+<!-- 23 -->
+<section class="station" id="s23">
+  <div class="knot">23</div>
+  <div class="st-head"><div class="row"><h2>Bridge to A2: verb to the end</h2><span class="tag">A1.2 → A2</span></div>
+  <p class="why">These come at the very end of A1 or the start of A2, depending on your book. When you meet them, here's the rule.</p></div>
+  <div class="bracket"><table>
+    <tr><th>Main clause</th><th>Connector</th><th>Middle</th><th>Verb at the end</th></tr>
+    <tr><td>Ich lerne Deutsch,</td><td>weil</td><td>ich in Berlin</td><td class="v">studiere.</td></tr>
+    <tr><td>Ich glaube,</td><td>dass</td><td>der Kurs morgen</td><td class="v">beginnt.</td></tr>
+    <tr><td>Ich komme,</td><td>wenn</td><td>ich Zeit</td><td class="v">habe.</td></tr>
+    <tr><td>Ich bleibe zu Hause,</td><td>weil</td><td>ich krank</td><td class="v">bin.</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="rule"><h3>Subordinate clauses</h3>
+      <ul><li><b>weil</b> = because · <b>dass</b> = that · <b>wenn</b> = if / whenever · <b>ob</b> = whether</li>
+      <li>The conjugated verb goes to the <b>very end</b>, and there's always a <b>comma</b> before the connector.</li>
+      <li>Compare: <em>…, <b>denn</b> ich bin krank</em> (station 13, no change) with <em>…, <b>weil</b> ich krank <b>bin</b></em>. They mean the same thing.</li></ul></div>
+    <div class="rule"><h3>Adjectives</h3>
+      <ul><li>After sein/werden/finden: <b>no ending</b>. <em>Das Auto ist <b>neu</b>. Ich finde das <b>gut</b>.</em></li>
+      <li>Before a noun they get endings (A2): <em>ein neu<b>es</b> Auto</em>. For now, learn useful chunks: <em>Guten Tag, Schönes Wochenende!</em></li></ul></div>
+  </div>
+  <div class="esel"><div class="eyebrow">Eselsbrücke · weil kicks the verb out</div>
+    <p><b>weil, dass, wenn, ob</b> push the verb all the way to the end. <b>denn</b> is the polite twin of weil that leaves the verb alone.</p></div>
+  <label class="got"><input type="checkbox" id="c23"> I've got this</label>
+</section>
+</main>
+
+<div class="appendix">
+
+<section id="class">
+  <div class="eyebrow">Toolkit</div>
+  <h2>Survive the lesson: phrases for class</h2>
+  <div class="tbl"><table>
+    <tr><th>German</th><th>English</th></tr>
+    <tr><td>Wie bitte?</td><td>Sorry, what?</td></tr>
+    <tr><td>Können Sie das bitte wiederholen?</td><td>Can you repeat that, please?</td></tr>
+    <tr><td>Langsamer, bitte.</td><td>Slower, please.</td></tr>
+    <tr><td>Was bedeutet „…“?</td><td>What does "…" mean?</td></tr>
+    <tr><td>Wie sagt man „…“ auf Deutsch?</td><td>How do you say "…" in German?</td></tr>
+    <tr><td>Wie schreibt man das?</td><td>How do you spell that?</td></tr>
+    <tr><td>Ich verstehe das nicht.</td><td>I don't understand that.</td></tr>
+    <tr><td>Können Sie ein Beispiel geben?</td><td>Can you give an example?</td></tr>
+    <tr><td>Auf welcher Seite sind wir?</td><td>Which page are we on?</td></tr>
+    <tr><td>Ist das Dativ oder Akkusativ?</td><td>Is that dative or accusative?</td></tr>
+    <tr><td>Ist das der, die oder das?</td><td>Which gender is that?</td></tr>
+    <tr><td>Was ist der Plural von …?</td><td>What's the plural of …?</td></tr>
+  </table></div>
+</section>
+
+<section id="instr">
+  <div class="eyebrow">Toolkit</div>
+  <h2>Textbook instructions</h2>
+  <div class="tbl"><table>
+    <tr><th>German</th><th>Means</th><th>German</th><th>Means</th></tr>
+    <tr><td>Hören Sie / Hör zu</td><td>listen</td><td>Ergänzen Sie</td><td>fill in the gaps</td></tr>
+    <tr><td>Lesen Sie</td><td>read</td><td>Ordnen Sie zu</td><td>match</td></tr>
+    <tr><td>Sprechen Sie</td><td>speak</td><td>Kreuzen Sie an</td><td>tick / cross</td></tr>
+    <tr><td>Schreiben Sie</td><td>write</td><td>Markieren Sie</td><td>highlight</td></tr>
+    <tr><td>Fragen und antworten Sie</td><td>ask and answer</td><td>Richtig oder falsch?</td><td>true or false?</td></tr>
+    <tr><td>Spielen Sie den Dialog</td><td>act out the dialogue</td><td>Vergleichen Sie</td><td>compare</td></tr>
+  </table></div>
+</section>
+
+<section id="abbr">
+  <div class="eyebrow">Toolkit</div>
+  <h2>Abbreviations</h2>
+  <div class="grid2">
+    <div class="tbl"><table>
+      <tr><th colspan="2">On the board &amp; in the book</th></tr>
+      <tr><td class="x">Nom. / Akk. / Dat. / Gen.</td><td>the four cases</td></tr>
+      <tr><td class="x">m / f / n · Sg. / Pl.</td><td>der / die / das · singular / plural</td></tr>
+      <tr><td class="x">Inf.</td><td>infinitive (machen)</td></tr>
+      <tr><td class="x">Präs. / Prät. / Perf.</td><td>present / simple past / Perfekt</td></tr>
+      <tr><td class="x">Part. II</td><td>past participle (gemacht)</td></tr>
+      <tr><td class="x">trennb.</td><td>separable verb</td></tr>
+      <tr><td class="x">unregelm.</td><td>irregular</td></tr>
+      <tr><td class="x">Adj. · Adv. · Präp.</td><td>adjective · adverb · preposition</td></tr>
+      <tr><td class="x">jmd. / jmdm. / jmdn.</td><td>somebody (Nom. / Dat. / Akk.)</td></tr>
+      <tr><td class="x">etw.</td><td>something</td></tr>
+      <tr><td class="x">Pos. 1 / Pos. 2</td><td>position in the sentence</td></tr>
+      <tr><td class="x">KB / AB · Ü / S.</td><td>Kursbuch / Arbeitsbuch · Übung / Seite</td></tr>
+      <tr><td class="x">HA</td><td>Hausaufgabe (homework)</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th colspan="2">In everyday life</th></tr>
+      <tr><td class="x">z. B.</td><td>zum Beispiel, for example</td></tr>
+      <tr><td class="x">d. h.</td><td>das heißt, that is (i.e.)</td></tr>
+      <tr><td class="x">usw.</td><td>und so weiter, etc.</td></tr>
+      <tr><td class="x">bzw.</td><td>beziehungsweise, or / respectively</td></tr>
+      <tr><td class="x">ca. · ggf. · evtl.</td><td>about · if needed · possibly</td></tr>
+      <tr><td class="x">u. a. · inkl. · zzgl.</td><td>among others · including · plus</td></tr>
+      <tr><td class="x">Nr. · Str. · PLZ</td><td>number · street · postcode</td></tr>
+      <tr><td class="x">Hbf · Gl. · DB</td><td>main station · platform · Deutsche Bahn</td></tr>
+      <tr><td class="x">Mo Di Mi Do Fr Sa So</td><td>Mon to Sun</td></tr>
+      <tr><td class="x">Std. · Min. · Uhr</td><td>hour · minute · o'clock</td></tr>
+      <tr><td class="x">WG · NK</td><td>shared flat · utility costs (rent ads)</td></tr>
+      <tr><td class="x">MfG · LG · VG</td><td>formal sign-off · love · best regards</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="ff">
+  <div class="eyebrow">Toolkit</div>
+  <h2>False friends</h2>
+  <div class="tbl"><table>
+    <tr><th>German</th><th>means</th><th>not</th></tr>
+    <tr><td>bekommen</td><td>to get / receive</td><td>become (= werden)</td></tr>
+    <tr><td>ich will</td><td>I want</td><td>I will</td></tr>
+    <tr><td>wer · wo</td><td>who · where</td><td>where · who</td></tr>
+    <tr><td>also</td><td>so / therefore</td><td>also (= auch)</td></tr>
+    <tr><td>bald</td><td>soon</td><td>without hair</td></tr>
+    <tr><td>fast</td><td>almost</td><td>quick (= schnell)</td></tr>
+    <tr><td>das Gift</td><td>poison</td><td>present (= das Geschenk)</td></tr>
+    <tr><td>das Handy</td><td>mobile phone</td><td></td></tr>
+    <tr><td>der Chef</td><td>boss</td><td>cook (= der Koch)</td></tr>
+    <tr><td>der Rock</td><td>skirt</td><td>stone</td></tr>
+    <tr><td>die Art</td><td>kind / type</td><td>art (= die Kunst)</td></tr>
+    <tr><td>eventuell</td><td>possibly</td><td>eventually (= schließlich)</td></tr>
+    <tr><td>sensibel</td><td>sensitive</td><td>sensible (= vernünftig)</td></tr>
+  </table></div>
+</section>
+
+<section id="routine">
+  <div class="eyebrow">Method</div>
+  <h2>A daily routine that works</h2>
+  <ul>
+    <li><b>15 minutes every day</b> works better than 2 hours on Sunday.</li>
+    <li><b>Flashcards</b> (Anki or paper), coloured by gender. Nouns: <em>der Tisch, -e</em>. Verbs: <em>essen – isst – hat gegessen</em>.</li>
+    <li><b>Read the station before class.</b> You'll recognise the rule when your teacher explains it.</li>
+    <li><b>Say 3 sentences out loud each day</b> using today's station.</li>
+    <li><b>Re-read the 25 golden rules once a week.</b> Each one links back to its station.</li>
+    <li><b>Tick a station only when</b> you can explain it to a classmate in one sentence.</li>
+  </ul>
+</section>
+
+<section id="book">
+  <div class="eyebrow">About A1.1</div>
+  <h2>Finding your A1.1 book</h2>
+  <p>A1.2 continues one specific series, so check the cover of your A1.2 book for the series name and publisher. The common ones are <b>Menschen</b> (Hueber), <b>Netzwerk neu</b> (Klett), <b>Schritte international Neu</b> (Hueber), and <b>Studio 21</b> or <b>Studio [express]</b> (Cornelsen).</p>
+  <ul>
+    <li><b>Buy it</b> from the publisher or a bookshop. Search for the series name plus "A1.1 Kursbuch".</li>
+    <li><b>Borrow it</b> from your university library or language centre.</li>
+    <li><b>Ask students</b> from the previous course. Many sell their used A1.1 books.</li>
+  </ul>
+  <p>Free, legal A1 courses that cover the same content: <b>DW "Nicos Weg"</b> (learngerman.dw.com), <b>VHS-Lernportal</b> (vhs-lernportal.de) and <b>Goethe-Institut "Deutsch für dich"</b>.</p>
+</section>
+</div>
+</div>
+
+<script>
+(function(){
+  var route=document.getElementById('route');
+  var map=document.getElementById('map');
+  var KEY='roterfaden-a1-v2';
+  var done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  [].forEach.call(route.children,function(el){
+    if(el.classList.contains('partlabel')){
+      var p=document.createElement('div');p.className='part';p.textContent=el.dataset.part;map.appendChild(p);return;
+    }
+    if(!el.classList.contains('station'))return;
+    var s=el, n=s.querySelector('.knot').textContent;
+    var a=document.createElement('a');a.href='#'+s.id;
+    a.innerHTML='<span class="no"></span><span class="t"></span>';
+    a.querySelector('.no').textContent=n;
+    a.querySelector('.t').textContent=s.querySelector('h2').textContent;
+    map.appendChild(a);
+    var cb=s.querySelector('input[type=checkbox]');
+    function paint(){s.classList.toggle('done',cb.checked);a.classList.toggle('done',cb.checked)}
+    cb.checked=!!done[s.id];paint();
+    cb.addEventListener('change',function(){done[s.id]=cb.checked;save();paint()});
+  });
+})();
+</script>
+<script>if(/^https?:$/.test(location.protocol)&&window.top===window.self&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));</script>
+</body></html>

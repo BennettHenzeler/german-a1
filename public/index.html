@@ -2561,6 +2561,40 @@ EP[9] = {
    ['Kommt ihr am Sonntag? → ihr is …',['an article','a pronoun'],1,'It stands alone and is the subject: you all.'],
    ['Dieser Mann ist mein Onkel. → Dieser is …',['an article','a pronoun'],0,'A noun follows: Mann.'],
    ['Wo ist Anna? Sie ist hier. → Sie is …',['an article','a pronoun'],1,'It stands instead of Anna.']
+  ]},
+  {type:'fill', title:'Who owns it, and what is owned?', items:[
+   ['Das ist ___ Zimmer.','owner: Bennett · das Zimmer',['sein']],
+   ['Wo ist ___ Tasche?','owner: Lena · die Tasche',['ihre']],
+   ['Tarek sucht ___ Handy.','owner: Tarek · das Handy',['sein']],
+   ['Sarah besucht ___ Oma.','owner: Sarah · die Oma',['ihre']],
+   ['Bennett ruft ___ Vater an.','owner: Bennett · der Vater, target',['seinen']],
+   ['Lena und Tarek putzen ___ Küche.','owner: Lena und Tarek · die Küche',['ihre']],
+   ['Wir lieben ___ WG.','owner: wir · die WG',['unsere']],
+   ['Habt ihr ___ Schlüssel?','owner: ihr · der Schlüssel, target',['euren']],
+   ['Herr Weber, ist das ___ Hund?','owner: Sie · der Hund',['Ihr']],
+   ['Das Baby sucht ___ Mama.','owner: das Baby · die Mama',['seine']],
+   ['Anna besucht ___ Bruder.','owner: Anna · der Bruder, target',['ihren']],
+   ['Ich finde ___ Fotos nicht.','owner: ich · die Fotos, plural',['meine']]
+  ]},
+  {type:'mc', title:'Possessives: which ending?', items:[
+   ['Kennst du ___ Eltern? (unser)',['unsere','unser','unseren'],0,'die Eltern is plural → -e: unsere.'],
+   ['Lena und Tarek, wo ist ___ Wohnung?',['euer','euere','eure'],2,'euer drops its e when an ending is added: eure.'],
+   ['Ich liebe ___ Bruder.',['meinen','mein','meine'],0,'der Bruder as a target → -en, like einen.'],
+   ['Das ist ___ Bruder.',['meinen','mein','meine'],1,'After sein (to be) there is no target, so it stays Nominativ: mein.'],
+   ['Bennett vermisst ___ Familie.',['seinen','sein','seine'],2,'die Familie → -e, also as a target.'],
+   ['Lena zeigt ___ Zimmer.',['ihr','ihren','ihre'],0,'das Zimmer: no ending, also as a target.'],
+   ['Frau Huber, ist das ___ Kaffee?',['ihr','Ihren','Ihr'],2,'Formal your → capital I. After ist → Nominativ, no ending.']
+  ]},
+  {type:'fill', title:'Answer: Ja, that’s mine!', items:[
+   ['Ist das dein Zimmer? → Ja, ___','',['das ist mein Zimmer','ja das ist mein Zimmer'],1],
+   ['Ist das deine Tasche? → Ja, ___','',['das ist meine Tasche','ja das ist meine Tasche'],1],
+   ['Ist das Lenas Handy? → Ja, ___','',['das ist ihr Handy','ja das ist ihr Handy'],1],
+   ['Ist das Tareks Jacke? → Ja, ___','',['das ist seine Jacke','ja das ist seine Jacke'],1],
+   ['Sind das eure Fotos? → Ja, ___','',['das sind unsere Fotos','ja das sind unsere Fotos'],1],
+   ['Besuchst du deinen Bruder? → Ja, ich ___','',['besuche meinen Bruder','ja ich besuche meinen Bruder','ich besuche meinen Bruder'],1],
+   ['Liebt Sarah ihren Hund? → Ja, sie ___','',['liebt ihren Hund','ja sie liebt ihren Hund','sie liebt ihren Hund'],1],
+   ['Ist das Ihr Auto, Herr Weber? → Ja, ___','',['das ist mein Auto','ja das ist mein Auto'],1],
+   ['Sucht ihr euren Schlüssel? → Ja, wir ___','',['suchen unseren Schlüssel','ja wir suchen unseren Schlüssel','wir suchen unseren Schlüssel'],1]
   ]}
  ],
  speak:[

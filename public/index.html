@@ -1268,6 +1268,33 @@ EP[2] = {
    ['Lena kocht heute. → Heute ___ .','2 words',['kocht Lena'],true],
    ['Du wohnst in Schwabing. → (question) ___ in Schwabing?','2 words',['Wohnst du'],true],
    ['Tarek fährt morgen nach Hamburg. → Morgen ___ nach Hamburg.','2 words',['fährt Tarek'],true]
+  ]},
+  {type:'fill', title:'Start with the word in brackets', items:[
+   ['Ich spiele am Samstag Fußball. (Am Samstag) → ___','',['Am Samstag spiele ich Fußball'],1],
+   ['Lena kocht heute Abend Pasta. (Heute Abend) → ___','',['Heute Abend kocht Lena Pasta'],1],
+   ['Wir wohnen jetzt in München. (Jetzt) → ___','',['Jetzt wohnen wir in München'],1],
+   ['Ich lerne seit Mai Deutsch. (Seit Mai) → ___','',['Seit Mai lerne ich Deutsch'],1],
+   ['Bennett arbeitet morgen bis sechs. (Morgen) → ___','',['Morgen arbeitet Bennett bis sechs'],1],
+   ['Ich trinke abends keinen Kaffee. (Abends) → ___','',['Abends trinke ich keinen Kaffee'],1],
+   ['Sarah und Bennett gehen am Sonntag ins Kino. (Am Sonntag) → ___','',['Am Sonntag gehen Sarah und Bennett ins Kino'],1]
+  ]},
+  {type:'fill', title:'Ask the question', items:[
+   ['– Ich wohne in Schwabing. → (Wo) ___','to a friend',['Wo wohnst du'],1],
+   ['– Ich komme aus Perth. → (Woher) ___','to a friend',['Woher kommst du'],1],
+   ['– Ja, ich spiele Fußball. → ___','yes/no question, to a friend',['Spielst du Fußball'],1],
+   ['– Ich heiße Bennett. → (Wie) ___','to a friend',['Wie heißt du'],1],
+   ['– Ich arbeite bis sechs. → (Wie lange) ___','to a friend',['Wie lange arbeitest du'],1],
+   ['– Ja, ich habe Zeit. → ___','yes/no question, formal',['Haben Sie Zeit'],1],
+   ['– Ich bin 29. → (Wie alt) ___','to a friend',['Wie alt bist du'],1]
+  ]},
+  {type:'mc', title:'Which sentence is right?', items:[
+   ['Pick the correct one.',['Heute ich arbeite lange.','Heute arbeite ich lange.'],1,'Something other than the subject is first, so the verb comes second and the subject follows.'],
+   ['Pick the correct one.',['Wo wohnst du?','Wo du wohnst?'],0,'W-word, then the verb in position 2.'],
+   ['Pick the correct one.',['Du kommst morgen?','Kommst du morgen?'],1,'A yes/no question starts with the verb.'],
+   ['Pick the correct one.',['Am Wochenende spielen wir Fußball.','Am Wochenende wir spielen Fußball.'],0,'Am Wochenende is one block in position 1. The verb comes next.'],
+   ['Pick the correct one.',['Ich gern koche.','Ich koche gern.'],1,'The verb is always in position 2. gern comes after it.'],
+   ['Pick the correct one.',['Was machst du heute?','Was du machst heute?'],0,'W-word, then the verb.'],
+   ['Pick the correct one.',['Lena und Tarek wohnen in Schwabing.','Lena und Tarek in Schwabing wohnen.'],0,'Lena und Tarek is one block in position 1. Then the verb.']
   ]}
  ],
  speak:[

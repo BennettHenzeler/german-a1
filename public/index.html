@@ -2595,6 +2595,37 @@ EP[9] = {
    ['Liebt Sarah ihren Hund? → Ja, sie ___','',['liebt ihren Hund','ja sie liebt ihren Hund','sie liebt ihren Hund'],1],
    ['Ist das Ihr Auto, Herr Weber? → Ja, ___','',['das ist mein Auto','ja das ist mein Auto'],1],
    ['Sucht ihr euren Schlüssel? → Ja, wir ___','',['suchen unseren Schlüssel','ja wir suchen unseren Schlüssel','wir suchen unseren Schlüssel'],1]
+  ]},
+  {type:'fill', title:'dieser: the right ending', items:[
+   ['___ Foto ist alt.','das Foto',['Dieses']],
+   ['Ich mag ___ Stadt.','die Stadt',['diese']],
+   ['___ Mann ist mein Onkel.','der Mann',['Dieser']],
+   ['Ich nehme ___ Tisch.','der Tisch, target',['diesen']],
+   ['___ Kinder sind laut.','die Kinder, plural',['Diese']],
+   ['Kennst du ___ Frau?','die Frau, target',['diese']],
+   ['___ Buch ist super.','das Buch',['Dieses']],
+   ['Ich kaufe ___ Pullover.','der Pullover, target',['diesen']],
+   ['___ Kuchen ist lecker.','der Kuchen',['Dieser']],
+   ['Siehst du ___ Hund?','der Hund, target',['diesen']]
+  ]},
+  {type:'fill', title:'Ask the question with welcher', items:[
+   ['Which cake are you having? (der Kuchen · nehmen) → ___','target → -en',['Welchen Kuchen nimmst du'],1],
+   ['Which colour do you like? (die Farbe · mögen) → ___','',['Welche Farbe magst du'],1],
+   ['Which train goes to Hamburg? (der Zug · fahren) → ___','the train is the subject',['Welcher Zug fährt nach Hamburg'],1],
+   ['Which film are you watching? (der Film · sehen) → ___','',['Welchen Film siehst du'],1],
+   ['Which book are you reading? (das Buch · lesen) → ___','',['Welches Buch liest du'],1],
+   ['Which languages do you speak? (die Sprachen · sprechen) → ___','',['Welche Sprachen sprichst du'],1],
+   ['Which day is today? (der Tag · sein) → ___','',['Welcher Tag ist heute'],1],
+   ['Which bus are you taking? (der Bus · nehmen) → ___','',['Welchen Bus nimmst du'],1]
+  ]},
+  {type:'mc', title:'Question and answer: welcher → dieser', items:[
+   ['– ___ Pullover kaufst du? – Diesen hier.',['Welcher','Welchen','Welches'],1,'der Pullover is the target of kaufen → welchen.'],
+   ['– Welche Jacke nimmst du? – ___ Jacke.',['Diesen','Dieses','Diese'],2,'die Jacke → diese. The answer copies the question’s ending.'],
+   ['– Welches Zimmer ist frei? – ___ Zimmer.',['Dieses','Diesen','Dieser'],0,'das Zimmer → dieses.'],
+   ['___ Tisch ist neu. (der Tisch is the subject)',['Diesen','Dieser','Dieses'],1,'Subject, masculine → dieser. Only a target becomes diesen.'],
+   ['Ich finde ___ Film langweilig.',['diesen','dieser','dieses'],0,'der Film is the target of finden → diesen.'],
+   ['___ Schuhe sind schön! (plural)',['Diese','Dieser','Dieses'],0,'Plural die → diese.'],
+   ['– ___ Kind ist das? – Das ist Mia.',['Welcher','Welche','Welches'],2,'das Kind → welches.']
   ]}
  ],
  speak:[

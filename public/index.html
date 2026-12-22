@@ -1560,6 +1560,27 @@ EP[4] = {
    ['Am ___ trinke ich Wasser.','gern → most of all',['liebsten']],
    ['Ich bin so groß ___ du.','the same',['wie']],
    ['Sarah ist jünger ___ Bennett.','different',['als']]
+  ]},
+  {type:'mc', title:'der, die or das? New words, same rules', items:[
+   ['___ Zeitung',['der','die','das'],1,'-ung → always die.'],
+   ['___ Museum',['der','die','das'],2,'-um → usually das.'],
+   ['___ Bäckerei',['der','die','das'],1,'-ei → die.'],
+   ['___ Frühling',['der','die','das'],0,'-ling, and a season → der.'],
+   ['___ Kätzchen',['der','die','das'],2,'-chen → always das.'],
+   ['___ Universität',['der','die','das'],1,'-tät → always die.'],
+   ['___ Badezimmer',['der','die','das'],2,'Compound: the last word, das Zimmer, decides.'],
+   ['___ Fahrer',['der','die','das'],0,'A male person with -er → der.'],
+   ['___ Freundschaft',['der','die','das'],1,'-schaft → always die.'],
+   ['___ Dokument',['der','die','das'],2,'-ment → das.']
+  ]},
+  {type:'mc', title:'die: feminine or plural?', items:[
+   ['Die Lampe ist neu. → die is …',['feminine','plural'],0,'One lamp, and the verb is ist → feminine.'],
+   ['Die Lampen sind neu. → die is …',['feminine','plural'],1,'Lampen has the plural -n, and the verb is sind → plural.'],
+   ['Die Stühle sind alt. → die is …',['plural','feminine'],0,'der Stuhl → die Stühle: every plural is die.'],
+   ['Die Küche ist groß. → die is …',['plural','feminine'],1,'One kitchen, ist → feminine.'],
+   ['Die Kinder spielen. → die is …',['feminine','plural'],1,'das Kind → die Kinder: plural, so die.'],
+   ['Die Frau kommt aus Italien. → die is …',['plural','feminine'],1,'One woman, kommt → feminine.'],
+   ['Hook: how do you tell them apart?',['look at the verb and the noun ending','look at the article'],0,'The article is die in both cases, so the verb (ist or sind) and the noun ending tell you.']
   ]}
  ],
  speak:[
@@ -3539,6 +3560,18 @@ const CP = {
     ['Max und ihre Frau. → ___','',['Max und seine Frau'],1,9],
     ['Ich gehe zu Hause. → ___','',['Ich gehe nach Hause'],1,11],
     ['Ich stelle die Lampe neben dem Bett. → ___','',['Ich stelle die Lampe neben das Bett'],1,11]
+   ]},
+   {type:'fill', title:'The article in all three cases', items:[
+    ['___ Mann kommt aus Köln.','der · doer',['Der'],0,8],
+    ['Ich kenne ___ Mann.','der · target',['den'],0,8],
+    ['Ich helfe ___ Mann.','der · receiver',['dem'],0,10],
+    ['___ Frau wohnt hier.','die · doer',['Die'],0,8],
+    ['Ich sehe ___ Frau.','die · target',['die'],0,8],
+    ['Ich gebe ___ Frau das Buch.','die · receiver',['der'],0,10],
+    ['Wir haben ___ Kind.','ein (das Kind) · target',['ein'],0,8],
+    ['Ich spiele mit ___ Kind.','ein (das Kind) · after mit',['einem'],0,10],
+    ['Das Geschenk ist für ___ Freund.','mein (der Freund) · after für',['meinen'],0,11],
+    ['Ich fahre mit ___ Freundin.','meine (die Freundin) · after mit',['meiner'],0,10]
    ]}
   ],
   speak:[['Was kaufst du im Supermarkt?','Ich kaufe einen …, eine … und ein …'],['Wer ist in deiner Familie?','Mein Vater, meine Mutter, mein Bruder …'],['Was schenkst du Sarah zum Geburtstag?','Ich schenke ihr …'],['Wie fährst du zur Arbeit?','Ich fahre mit der U-Bahn / mit dem Bus / mit dem Fahrrad.'],['Wo ist dein Handy gerade?','Mein Handy liegt auf dem Tisch / in der Tasche.'],['Was gefällt dir in München?','Der Englische Garten gefällt mir. / Die Stadt gefällt mir.']]

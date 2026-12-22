@@ -1617,6 +1617,16 @@ EP[4] = {
    ['Die Kinder spielen. → die is …',['feminine','plural'],1,'das Kind → die Kinder: plural, so die.'],
    ['Die Frau kommt aus Italien. → die is …',['plural','feminine'],1,'One woman, kommt → feminine.'],
    ['Hook: how do you tell them apart?',['look at the verb and the noun ending','look at the article'],0,'The article is die in both cases, so the verb (ist or sind) and the noun ending tell you.']
+  ]},
+  {type:'fill', title:'Say no: write the negative sentence', items:[
+   ['Das ist ein Tisch. → ___','',['Das ist kein Tisch'],1],
+   ['Ich habe Zeit. → ___','',['Ich habe keine Zeit'],1],
+   ['Da sind Stühle. → ___','',['Da sind keine Stühle'],1],
+   ['Das Zimmer ist groß. → ___','',['Das Zimmer ist nicht groß'],1],
+   ['Ich komme heute. → ___','',['Ich komme heute nicht'],1],
+   ['Das ist Lena. → ___','',['Das ist nicht Lena'],1],
+   ['Das ist mein Bett. → ___','',['Das ist nicht mein Bett'],1],
+   ['Das ist eine Lampe. → ___','',['Das ist keine Lampe'],1]
   ]}
  ],
  speak:[
@@ -3540,6 +3550,15 @@ const CP = {
     ['Er möchtet Wasser. → ___','',['Er möchte Wasser'],1,3],
     ['Am acht Uhr fängt der Kurs an. → ___','',['Um acht Uhr fängt der Kurs an'],1,6],
     ['Fähr langsam! → ___','',['Fahr langsam','Fahre langsam'],1,7]
+   ]},
+   {type:'mc', title:'Where does nicht go?', items:[
+    ['Pick the correct sentence.',['Ich kann nicht heute kommen.','Ich kann heute nicht kommen.'],1,'nicht goes near the end, right before the infinitive.',5],
+    ['Pick the correct sentence.',['Ich rufe dich nicht an.','Ich rufe nicht dich an.'],0,'nicht goes before the prefix at the end.',6],
+    ['Pick the correct sentence.',['Ich muss morgen nicht arbeiten.','Ich muss nicht morgen arbeiten.'],0,'Negating the whole sentence: after the time, before the infinitive.',5],
+    ['Pick the correct sentence.',['Lena kocht nicht heute.','Lena kocht heute nicht.'],1,'Negating the whole sentence: nicht goes at the end.',4],
+    ['Pick the correct sentence.',['Wir wohnen in Berlin nicht.','Wir wohnen nicht in Berlin.'],1,'nicht goes before a place: nicht in Berlin.',4],
+    ['Pick the correct command.',['Komm nicht so spät!','Komm so spät nicht!'],0,'nicht goes before the adjective or adverb it negates: nicht so spät.',7],
+    ['Pick the correct sentence.',['Ich stehe am Sonntag nicht früh auf.','Ich stehe nicht am Sonntag früh auf.'],0,'After the time, before früh and the prefix.',6]
    ]}
   ],
   speak:[['Wann stehst du auf?','Ich stehe um … auf.'],['Was musst du heute machen?','Heute muss ich …'],['Was kannst du gut?','Ich kann gut …'],['Wann fängt die Arbeit an?','Die Arbeit fängt um … an.'],['Was machst du am Abend?','Am Abend sehe ich fern. / Am Abend rufe ich Sarah an.'],['Dein Freund ist krank. Gib drei Tipps!','Trink viel Tee! Schlaf viel! Bleib zu Hause!']]
@@ -3628,6 +3647,16 @@ const CP = {
     ['Lena und Tarek suchen ihre Wohnung.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],2,'A noun follows → possessive: their flat.',9],
     ['Ich gebe ihr das Buch.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],1,'She receives the book → Dativ.',10],
     ['Habt ihr Zeit?',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],0,'ihr is the subject of habt → you all.',1]
+   ]},
+   {type:'fill', title:'kein as a target: keinen', items:[
+    ['Ich habe ___ Hunger.','der Hunger',['keinen'],0,8],
+    ['Wir brauchen ___ Tisch.','der Tisch',['keinen'],0,8],
+    ['Ich trinke ___ Milch.','die Milch',['keine'],0,8],
+    ['Er hat ___ Auto.','das Auto',['kein'],0,8],
+    ['Wir haben ___ Eier mehr.','die Eier (plural)',['keine'],0,8],
+    ['Hier gibt es ___ Supermarkt.','der Supermarkt · es gibt',['keinen'],0,8],
+    ['Das ist ___ Supermarkt.','der Supermarkt · careful: sein',['kein'],0,8],
+    ['Ich fahre ohne ___ Schirm.','der Schirm · after ohne',['keinen'],0,11]
    ]}
   ],
   speak:[['Was kaufst du im Supermarkt?','Ich kaufe einen …, eine … und ein …'],['Wer ist in deiner Familie?','Mein Vater, meine Mutter, mein Bruder …'],['Was schenkst du Sarah zum Geburtstag?','Ich schenke ihr …'],['Wie fährst du zur Arbeit?','Ich fahre mit der U-Bahn / mit dem Bus / mit dem Fahrrad.'],['Wo ist dein Handy gerade?','Mein Handy liegt auf dem Tisch / in der Tasche.'],['Was gefällt dir in München?','Der Englische Garten gefällt mir. / Die Stadt gefällt mir.']]

@@ -3349,6 +3349,31 @@ EP[14] = {
    ['Sarah schwimmt, denn ___ den See.','sie + liebt',['sie liebt'],true],
    ['Es regnet, trotzdem ___ heute.','wir + wandern',['wandern wir'],true],
    ['Ich koche, und ___ ein Buch.','Lena + liest',['Lena liest'],true]
+  ]},
+  {type:'mc', title:'aber or sondern?', items:[
+   ['Das Zimmer ist klein, ___ schön.',['sondern','aber'],1,'A contrast, with no “not” before it → aber.'],
+   ['Das Zimmer ist nicht groß, ___ klein.',['sondern','aber'],0,'nicht …, then the correction → sondern.'],
+   ['Ich trinke keinen Kaffee, ___ Tee.',['aber','sondern'],1,'kein …, then the correction → sondern.'],
+   ['Ich trinke keinen Kaffee, ___ ich esse gern Kuchen.',['aber','sondern'],0,'Not a correction, just a contrast → aber.'],
+   ['Bennett kommt nicht aus England, ___ aus Australien.',['sondern','aber'],0,'nicht …, then the correction → sondern.'],
+   ['Es regnet, ___ wir gehen spazieren.',['sondern','aber'],1,'A contrast → aber.']
+  ]},
+  {type:'mc', title:'Reason or result: denn or deshalb?', items:[
+   ['Ich gehe ins Bett, ___ ich bin müde.',['deshalb','denn'],1,'The reason comes second → denn, and the word order stays normal.'],
+   ['Ich bin müde, ___ gehe ich ins Bett.',['deshalb','denn'],0,'The result comes second → deshalb, and the verb comes right after it.'],
+   ['Ich lerne Deutsch, ___ ich wohne in München.',['denn','deshalb'],0,'The reason → denn.'],
+   ['Ich wohne in München, ___ lerne ich Deutsch.',['denn','deshalb'],1,'The result → deshalb + verb.'],
+   ['Es regnet, ___ nehme ich den Bus.',['denn','deshalb'],1,'The result, and the verb nehme comes next → deshalb.'],
+   ['Ich nehme den Bus, ___ es regnet.',['denn','deshalb'],0,'The reason → denn.'],
+   ['Trap: Zuerst esse ich, ___ gehe ich schlafen.',['denn','dann'],1,'dann = then (time). denn = because.']
+  ]},
+  {type:'fill', title:'Join the two sentences', items:[
+   ['Ich bin krank. Ich bleibe zu Hause. (deshalb) → ___','',['Ich bin krank, deshalb bleibe ich zu Hause'],1],
+   ['Ich bleibe zu Hause. Ich bin krank. (denn) → ___','',['Ich bleibe zu Hause, denn ich bin krank'],1],
+   ['Das Wetter ist schön. Es ist kalt. (aber) → ___','',['Das Wetter ist schön, aber es ist kalt'],1],
+   ['Zuerst frühstücke ich. Ich fahre zur Arbeit. (dann) → ___','',['Zuerst frühstücke ich, dann fahre ich zur Arbeit'],1],
+   ['Trinkst du Tee? Trinkst du Kaffee? (oder) → ___','',['Trinkst du Tee oder Kaffee','Trinkst du Tee, oder trinkst du Kaffee','Trinkst du Tee oder trinkst du Kaffee'],1],
+   ['Es regnet. Wir wandern. (trotzdem) → ___','',['Es regnet, trotzdem wandern wir'],1]
   ]}
  ],
  speak:[

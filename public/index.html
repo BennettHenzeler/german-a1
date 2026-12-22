@@ -1161,6 +1161,16 @@ EP[1] = {
    ['Ich habe Pizza gegessen. → habe is …',['finite','non-finite'],0,'It belongs to ich → finite.'],
    ['Ich habe Pizza gegessen. → gegessen is …',['finite','non-finite'],1,'A Partizip II at the end → non-finite.'],
    ['Ist Lena müde? → Ist is …',['finite','non-finite'],0,'It belongs to Lena. Every full sentence needs a finite verb, questions too.']
+  ]},
+  {type:'fill', title:'Which pronoun? Replace the names', items:[
+   ['Bennett kommt aus Perth. → ___ kommt aus Perth.','',['Er']],
+   ['Sarah wohnt in Haidhausen. → ___ wohnt in Haidhausen.','',['Sie']],
+   ['Lena und Tarek kochen. → ___ kochen.','',['Sie']],
+   ['Lena und ich kochen. → ___ kochen.','',['Wir']],
+   ['Du und Tarek, ___ seid nett!','talking to both',['ihr']],
+   ['Frau Huber, wohnen ___ hier?','formal you',['Sie']],
+   ['Das Baby schläft. → ___ schläft.','das Baby',['Es']],
+   ['Bennett und Sarah sind müde. → ___ sind müde.','',['Sie']]
   ]}
  ],
  speak:[
@@ -3572,6 +3582,26 @@ const CP = {
     ['Ich spiele mit ___ Kind.','ein (das Kind) · after mit',['einem'],0,10],
     ['Das Geschenk ist für ___ Freund.','mein (der Freund) · after für',['meinen'],0,11],
     ['Ich fahre mit ___ Freundin.','meine (die Freundin) · after mit',['meiner'],0,10]
+   ]},
+   {type:'fill', title:'Replace the noun with a pronoun: all cases', items:[
+    ['Der Käse ist lecker. → ___ ist lecker.','der Käse · doer',['Er'],0,8],
+    ['Ich kaufe den Käse. → Ich kaufe ___.','der Käse · target',['ihn'],0,8],
+    ['Ich helfe dem Vater. → Ich helfe ___.','der Vater · receiver',['ihm'],0,10],
+    ['Ich sehe die Lehrerin. → Ich sehe ___.','die Lehrerin · target',['sie'],0,8],
+    ['Ich danke der Lehrerin. → Ich danke ___.','die Lehrerin · receiver',['ihr'],0,10],
+    ['Ich gebe dem Kind den Ball. → Ich gebe ___ den Ball.','das Kind · receiver',['ihm'],0,10],
+    ['Ich besuche meine Eltern. → Ich besuche ___.','die Eltern · target',['sie'],0,8],
+    ['Ich wohne bei meinen Eltern. → Ich wohne bei ___.','die Eltern · after bei',['ihnen'],0,11],
+    ['Das Geschenk ist für Sarah. → Das Geschenk ist für ___.','Sarah · after für',['sie'],0,11],
+    ['Ich fahre mit Bennett. → Ich fahre mit ___.','Bennett · after mit',['ihm'],0,11]
+   ]},
+   {type:'mc', title:'ihr: which one is it?', items:[
+    ['Kommt ihr heute Abend?',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],0,'ihr is the subject, and the verb kommt ends in -t → you all.',1],
+    ['Ich helfe ihr.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],1,'helfen takes the Dativ: sie → ihr.',10],
+    ['Sarah und ihr Bruder kommen.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],2,'A noun follows → possessive: her brother.',9],
+    ['Lena und Tarek suchen ihre Wohnung.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],2,'A noun follows → possessive: their flat.',9],
+    ['Ich gebe ihr das Buch.',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],1,'She receives the book → Dativ.',10],
+    ['Habt ihr Zeit?',['you all (Nominativ)','to her (Dativ)','her / their (possessive)'],0,'ihr is the subject of habt → you all.',1]
    ]}
   ],
   speak:[['Was kaufst du im Supermarkt?','Ich kaufe einen …, eine … und ein …'],['Wer ist in deiner Familie?','Mein Vater, meine Mutter, mein Bruder …'],['Was schenkst du Sarah zum Geburtstag?','Ich schenke ihr …'],['Wie fährst du zur Arbeit?','Ich fahre mit der U-Bahn / mit dem Bus / mit dem Fahrrad.'],['Wo ist dein Handy gerade?','Mein Handy liegt auf dem Tisch / in der Tasche.'],['Was gefällt dir in München?','Der Englische Garten gefällt mir. / Die Stadt gefällt mir.']]
